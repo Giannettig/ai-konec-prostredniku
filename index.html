@@ -1,0 +1,2077 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Konec prostředníků — Revolt BI</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --revolt-black: #000000;
+  --revolt-yellow: #EBA52D;
+  --revolt-turq: #50D2D2;
+  --revolt-lgray: #EBF5F0;
+  --revolt-mgray: #D2E1DC;
+  --revolt-dgray: #5A646E;
+  --card-bg: #0D0D0D;
+  --card-border: #1C1C1C;
+  --surface: #080808;
+  --text-primary: #FFFFFF;
+  --text-secondary: #D2E1DC;
+  --text-muted: #5A646E;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: 'Inter', -apple-system, sans-serif;
+  background: var(--revolt-black);
+  color: var(--text-secondary);
+  line-height: 1.78; font-size: 17px;
+}
+.article {
+  max-width: 720px; margin: 0 auto; padding: 60px 24px 80px;
+}
+.article-accent { height: 4px; background: var(--revolt-yellow); margin-bottom: 48px; }
+.article-label {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 11px; font-weight: 700;
+  letter-spacing: 3px; text-transform: uppercase;
+  color: var(--revolt-dgray); margin-bottom: 16px;
+}
+.article-label span { color: var(--revolt-yellow); }
+.article h1 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 36px; font-weight: 800;
+  line-height: 1.15; color: var(--text-primary);
+  margin-bottom: 20px;
+}
+.article-subtitle {
+  font-size: 18px; color: var(--revolt-lgray);
+  line-height: 1.6; font-weight: 400; margin-bottom: 8px;
+}
+.article-meta {
+  font-size: 13px; color: var(--revolt-dgray);
+  margin-top: 20px; padding-top: 20px;
+  border-top: 1px solid var(--card-border);
+  margin-bottom: 48px;
+}
+h2 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 24px; font-weight: 800;
+  color: var(--text-primary); margin: 52px 0 20px;
+  line-height: 1.25;
+}
+h3 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 18px; font-weight: 700;
+  color: var(--revolt-yellow); margin: 36px 0 12px;
+}
+p { margin-bottom: 20px; }
+strong { color: var(--text-primary); font-weight: 600; }
+em { color: var(--revolt-lgray); }
+.highlight { color: var(--revolt-yellow); font-weight: 700; }
+.dp { color: var(--revolt-yellow); font-weight: 700; }
+blockquote {
+  border-left: 3px solid var(--revolt-dgray);
+  padding-left: 20px; margin: 28px 0;
+  color: var(--revolt-mgray); font-style: italic;
+  font-size: 16px; line-height: 1.7;
+}
+a { color: var(--revolt-turq); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* Callout boxes */
+.callout {
+  background: var(--card-bg); border: 1px solid var(--card-border);
+  border-radius: 8px; padding: 24px 28px; margin: 28px 0;
+}
+.callout-yellow { border-left: 4px solid var(--revolt-yellow); }
+.callout-turq { border-left: 4px solid var(--revolt-turq); }
+.callout-red { border-left: 4px solid #FF6B6B; }
+.callout p { margin-bottom: 8px; font-size: 15px; }
+.callout p:last-child { margin-bottom: 0; }
+.callout .cl { font-family: 'Montserrat', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 8px; }
+.callout-yellow .cl { color: var(--revolt-yellow); }
+.callout-turq .cl { color: var(--revolt-turq); }
+.callout-red .cl { color: #FF6B6B; }
+
+/* Approach cards */
+.approach { margin: 32px 0; }
+.approach-header {
+  font-family: 'Montserrat', sans-serif; font-size: 14px; font-weight: 800;
+  color: var(--text-primary); margin-bottom: 8px;
+  display: flex; align-items: center; gap: 10px;
+}
+.approach-num {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 28px; height: 28px; border-radius: 50%;
+  font-size: 13px; font-weight: 800; flex-shrink: 0;
+}
+.approach-num-0 { background: #333; color: #666; }
+.approach-num-1 { background: rgba(235,165,45,0.15); color: var(--revolt-yellow); }
+.approach-num-2 { background: rgba(80,210,210,0.15); color: var(--revolt-turq); }
+.approach-num-3 { background: rgba(235,165,45,0.25); color: var(--revolt-yellow); border: 2px solid var(--revolt-yellow); }
+.plus-minus { font-size: 14px; margin: 8px 0 4px; }
+.plus-minus .plus { color: #4ADE80; }
+.plus-minus .minus { color: #FF6B6B; }
+
+/* Matrix breakout */
+.matrix-breakout {
+  overflow: visible !important;
+  display: flex; justify-content: center;
+  width: 100vw; max-width: 1260px;
+  margin: 36px calc(-50vw + 50%); padding: 0 24px;
+}
+@media (max-width: 1280px) {
+  .matrix-breakout {
+  overflow: visible !important;
+  display: flex; justify-content: center; margin-left: -24px; margin-right: -24px; width: calc(100% + 48px); max-width: none; }
+}
+
+/* Collapsible sections */
+details.toggle { margin: 32px 0; }
+details.toggle summary {
+  font-family: 'Montserrat', sans-serif; font-size: 14px; font-weight: 700;
+  color: var(--revolt-yellow); cursor: pointer; padding: 12px 0;
+  border-bottom: 1px solid var(--card-border); list-style: none;
+}
+details.toggle summary::-webkit-details-marker { display: none; }
+details.toggle summary::before { content: "▸ "; }
+details.toggle[open] summary::before { content: "▾ "; }
+
+/* Closing */
+.closing { margin-top: 56px; padding-top: 32px; border-top: 2px solid var(--revolt-yellow); }
+.closing h2 { color: var(--revolt-yellow); font-size: 28px; margin-top: 0; }
+
+/* Entity list */
+.entity-list { margin: 20px 0 28px; }
+.entity-list dt {
+  font-family: 'Montserrat', sans-serif; font-size: 13px; font-weight: 700;
+  color: var(--text-primary); text-transform: uppercase; letter-spacing: 1px; margin-top: 12px;
+}
+.entity-list dd { font-size: 15px; color: var(--text-secondary); margin-left: 0; margin-bottom: 4px; }
+
+/* Footer */
+.article-footer {
+  margin-top: 56px; padding-top: 24px;
+  border-top: 1px solid var(--card-border);
+  font-size: 13px; color: var(--revolt-dgray);
+}
+
+@media (max-width: 640px) {
+  .article { padding: 32px 16px 48px; }
+  .article h1 { font-size: 28px; }
+  h2 { font-size: 20px; }
+}
+
+/* ═══ MATRIX VIZ CSS (namespaced) ═══ */
+  
+
+  :root {
+    /* Revolt BI Brand Palette */
+    --revolt-black: #000000;
+    --revolt-yellow: #EBA52D;
+    --revolt-turq: #50D2D2;
+    --revolt-lgray: #EBF5F0;
+    --revolt-mgray: #D2E1DC;
+    --revolt-dgray: #5A646E;
+    --card-bg: #0D0D0D;
+    --card-border: #1C1C1C;
+    --surface: #080808;
+    --text-primary: #FFFFFF;
+    --text-secondary: #D2E1DC;
+    --text-muted: #5A646E;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  .priority-matrix-body-skip {
+    font-family: 'Inter', 'Montserrat', -apple-system, sans-serif;
+    background: var(--revolt-black);
+    color: var(--text-primary);
+    padding: 0;
+    min-height: 100vh;
+  }
+
+  .priority-matrix {
+    max-width: 1260px;
+    margin: 0 auto;
+    background: var(--revolt-black);
+    overflow: hidden;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    background: var(--revolt-black);
+    padding: 0 56px 40px;
+    position: relative;
+  }
+
+  .header-accent {
+    height: 4px;
+    background: var(--revolt-yellow);
+    margin-bottom: 40px;
+  }
+
+  .header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 16px;
+  }
+
+  .header-label {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--revolt-dgray);
+  }
+
+  .header-label span { color: var(--revolt-yellow); }
+
+  .header-motto {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: var(--revolt-yellow);
+    opacity: 0.4;
+  }
+
+  .header h1 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 32px;
+    font-weight: 800;
+    line-height: 1.2;
+    color: var(--text-primary);
+    margin-bottom: 10px;
+  }
+
+  .header-sub {
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--revolt-dgray);
+    line-height: 1.5;
+  }
+
+  /* ── GOVERNING THOUGHT ── */
+  .governing-thought {
+    background: var(--card-bg);
+    border-left: 4px solid var(--revolt-yellow);
+    padding: 24px 32px;
+    margin: 0 56px 40px;
+    border-radius: 0 6px 6px 0;
+  }
+
+  .governing-thought h3 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--revolt-yellow);
+    margin-bottom: 10px;
+  }
+
+  .governing-thought p {
+    font-size: 14.5px;
+    line-height: 1.65;
+    color: var(--revolt-lgray);
+    font-weight: 400;
+  }
+
+  .governing-thought strong {
+    color: var(--revolt-yellow);
+    font-weight: 700;
+  }
+
+  /* ── MATRIX SECTION ── */
+  .matrix-section {
+    padding: 0 56px 40px;
+  }
+
+  .section-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 4px;
+    color: var(--revolt-yellow);
+  }
+
+  .section-subtitle {
+    font-size: 12px;
+    color: var(--revolt-dgray);
+    margin-bottom: 28px;
+  }
+
+  .matrix-container {
+    position: relative;
+    width: 100%;
+    max-width: 960px;
+    margin: 0 auto;
+  }
+
+  .matrix-grid {
+    position: relative;
+    width: 100%;
+    height: 620px;
+    border-left: 2px solid var(--revolt-mgray);
+    border-bottom: 2px solid var(--revolt-mgray);
+    background: var(--surface);
+  }
+
+  /* Quadrant backgrounds — subtle dark tones */
+  .quadrant {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .q-tl { top: 0; left: 0; width: 50%; height: 50%; background: #0A1210; }
+  .q-tr { top: 0; left: 50%; width: 50%; height: 50%; background: #12100A; }
+  .q-bl { top: 50%; left: 0; width: 50%; height: 50%; background: #120A0A; }
+  .q-br { top: 50%; left: 50%; width: 50%; height: 50%; background: #0A0C12; }
+
+  .quadrant-label {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    user-select: none;
+    pointer-events: none;
+  }
+
+  .q-tl .quadrant-label { color: var(--revolt-turq); opacity: 0.12; }
+  .q-tr .quadrant-label { color: var(--revolt-yellow); opacity: 0.15; }
+  .q-bl .quadrant-label { color: #FF4444; opacity: 0.08; }
+  .q-br .quadrant-label { color: var(--revolt-lgray); opacity: 0.08; }
+
+  /* Midlines */
+  .midline-h, .midline-v {
+    position: absolute;
+    z-index: 1;
+  }
+  .midline-h { top: 50%; left: 0; width: 100%; border-top: 1px dashed rgba(90,100,110,0.4); }
+  .midline-v { top: 0; left: 50%; height: 100%; border-left: 1px dashed rgba(90,100,110,0.4); }
+
+  /* Bubbles */
+  .bubble {
+    position: absolute;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-size: 10.5px;
+    font-weight: 700;
+    z-index: 5;
+    cursor: default;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    line-height: 1.2;
+    border: 2.5px solid var(--revolt-black);
+  }
+
+  .bubble:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 24px rgba(235,165,45,0.25);
+    z-index: 10;
+  }
+
+  .bubble .bubble-text {
+    padding: 4px;
+    pointer-events: none;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+  }
+
+  /* Tooltip on hover */
+  .bubble .tooltip {
+    position: absolute;
+    bottom: calc(100% + 10px);
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--revolt-yellow);
+    color: var(--revolt-black);
+    font-size: 10px;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 4px;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s;
+    font-family: 'Inter', sans-serif;
+  }
+
+  .bubble .tooltip::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    margin-left: -5px;
+    border: 5px solid transparent;
+    border-top-color: var(--revolt-yellow);
+  }
+
+  .bubble:hover .tooltip { opacity: 1; }
+
+  /* Axis labels */
+  .axis-label-x {
+    text-align: center;
+    margin-top: 18px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--revolt-mgray);
+    letter-spacing: 1px;
+  }
+
+  .axis-label-y {
+    position: absolute;
+    left: -48px;
+    top: 50%;
+    transform: rotate(-90deg) translateX(-50%);
+    transform-origin: 0 0;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--revolt-mgray);
+    letter-spacing: 1px;
+    white-space: nowrap;
+  }
+
+  .axis-arrow-x { position: absolute; bottom: -20px; right: -8px; font-size: 16px; color: var(--revolt-mgray); }
+  .axis-arrow-y { position: absolute; top: -14px; left: -10px; font-size: 16px; color: var(--revolt-mgray); }
+
+  .tick-label { position: absolute; font-size: 10px; color: var(--revolt-dgray); font-weight: 500; }
+  .tick-x-low { bottom: -30px; left: 5%; }
+  .tick-x-high { bottom: -30px; right: 8%; }
+  .tick-y-low { left: -38px; bottom: 12%; transform: rotate(-90deg); }
+  .tick-y-high { left: -38px; top: 8%; transform: rotate(-90deg); }
+
+  /* ── LEGEND ── */
+  .legend-area {
+    margin-top: 32px;
+    padding-top: 20px;
+    border-top: 1px solid var(--card-border);
+  }
+
+  .legend-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--revolt-dgray);
+    margin-bottom: 14px;
+  }
+
+  .legend-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px 40px;
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 6px 0;
+  }
+
+  .legend-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .legend-text {
+    font-size: 12px;
+    line-height: 1.45;
+    color: var(--revolt-dgray);
+  }
+
+  .legend-text strong { color: var(--revolt-lgray); font-weight: 600; }
+
+  .size-legend {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 1px solid var(--card-border);
+  }
+
+  .size-legend-label {
+    font-size: 10px;
+    color: var(--revolt-dgray);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .size-example { display: flex; align-items: center; gap: 6px; font-size: 10px; color: var(--revolt-dgray); }
+  .size-circle { border-radius: 50%; background: #2A2A2A; border: 1px solid #333; }
+
+  /* ── FINDINGS ── */
+  .findings-section {
+    padding: 32px 56px 24px;
+    border-top: 1px solid var(--card-border);
+  }
+
+  .finding-card {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 16px;
+    padding: 22px 24px;
+    background: var(--card-bg);
+    border-radius: 8px;
+    border: 1px solid var(--card-border);
+    transition: border-color 0.2s;
+  }
+
+  .finding-card:hover { border-color: rgba(235,165,45,0.3); }
+
+  .finding-number {
+    width: 30px;
+    height: 30px;
+    background: var(--revolt-yellow);
+    color: var(--revolt-black);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+
+  .finding-content h4 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+    line-height: 1.3;
+  }
+
+  .finding-sowhat {
+    font-size: 12.5px;
+    color: var(--revolt-yellow);
+    font-weight: 600;
+    margin-bottom: 6px;
+    line-height: 1.4;
+  }
+
+  .finding-evidence {
+    font-size: 12.5px;
+    color: var(--revolt-dgray);
+    line-height: 1.55;
+  }
+
+  /* ── ACTIONS ── */
+  .actions-section {
+    padding: 28px 56px 40px;
+    border-top: 1px solid var(--card-border);
+  }
+
+  .action-row {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 14px;
+    align-items: flex-start;
+  }
+
+  .action-priority {
+    padding: 4px 12px;
+    border-radius: 4px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    flex-shrink: 0;
+    min-width: 56px;
+    text-align: center;
+  }
+
+  .priority-now { background: var(--revolt-yellow); color: var(--revolt-black); }
+  .priority-next { background: var(--revolt-turq); color: var(--revolt-black); }
+  .priority-later { background: #2A2A2A; color: var(--revolt-dgray); }
+
+  .action-text {
+    font-size: 13px;
+    color: var(--revolt-lgray);
+    line-height: 1.55;
+  }
+
+  .action-text strong { color: var(--text-primary); }
+
+  /* ── FOOTER ── */
+  .footer {
+    padding: 20px 56px;
+    border-top: 1px solid var(--card-border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-left { font-size: 11px; color: var(--revolt-dgray); }
+  .footer-right {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    color: var(--revolt-yellow);
+    font-weight: 700;
+    letter-spacing: 1px;
+    opacity: 0.6;
+  }
+
+  /* Additional styles for profession bubbles */
+  .bubble .bubble-text {
+    padding: 2px;
+    line-height: 1.15;
+  }
+
+
+
+
+
+/* ═══ TOOLTIP STYLES ═══ */
+.priority-matrix .bubble {
+  position: absolute;
+  z-index: 10;
+}
+.priority-matrix .bubble:hover {
+  z-index: 300 !important;
+}
+
+/* Tooltip is hidden in-place; JS teleports it to body on hover */
+.priority-matrix .bubble .tooltip {
+  display: none;
+}
+
+/* When teleported to body, use this class */
+.pm-tooltip-portal {
+  position: fixed;
+  z-index: 99999;
+  width: 500px;
+  max-height: 80vh;
+  background: #111;
+  border: 1px solid #2a2a2a;
+  border-radius: 10px;
+  box-shadow: 0 16px 48px rgba(0,0,0,0.85);
+  overflow-y: auto;
+  font-family: 'Inter', sans-serif;
+  color: #ccc;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+.pm-tooltip-portal.pm-tooltip-visible {
+  opacity: 1;
+}
+
+/* Caret pointing down toward the bubble */
+.pm-tooltip-portal::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: var(--caret-left, 50%);
+  transform: translateX(-50%);
+  border: 8px solid transparent;
+  border-top-color: #2a2a2a;
+}
+.pm-tooltip-portal::before {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: var(--caret-left, 50%);
+  transform: translateX(-50%);
+  margin-top: -1px;
+  border: 7px solid transparent;
+  border-top-color: #111;
+  z-index: 1;
+}
+
+/* Tooltip card structure */
+.pm-tooltip-portal .tt-head {
+  position: sticky;
+  top: 0;
+  padding: 14px 20px 12px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: #fff;
+  background: #0D0D0D;
+  border-bottom: 1px solid #222;
+  border-radius: 10px 10px 0 0;
+}
+.pm-tooltip-portal .tt-meta {
+  padding: 10px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  font-size: 12px;
+  color: #777;
+  background: #0a0a0a;
+  border-bottom: 1px solid #1a1a1a;
+}
+.pm-tooltip-portal .tt-meta span {
+  white-space: nowrap;
+}
+.pm-tooltip-portal .tt-meta .tt-val {
+  color: #EBA52D;
+  font-weight: 700;
+}
+.pm-tooltip-portal .tt-body {
+  padding: 14px 20px 18px;
+  font-size: 13px;
+  line-height: 1.65;
+  color: #aaa;
+}
+.pm-tooltip-portal .tt-body p {
+  margin: 0 0 10px;
+}
+.pm-tooltip-portal .tt-body p:last-child {
+  margin: 0;
+}
+
+</style>
+</head>
+<body>
+
+<div class="article">
+  <div class="article-accent"></div>
+  <div class="article-label"><span>Revolt BI</span> · Strategická analýza</div>
+  <h1>Konec prostředníků: Proč AI likviduje střední management — a co s tím udělat teď</h1>
+  <div class="article-subtitle">Továrna na automatizaci lidské práce je hotová. Teď přichází produkt.</div>
+  <div class="article-meta">Giuliano Giannetti · duben 2026 · 12 min čtení</div>
+
+  <p>Block propustil 4 000 lidí, Oracle 30 000 lidí. Vypadá to na stejný příběh, ale není — zatímco Oracle propouští zejména kvůli tomu, aby získal peníze na nákup infrastruktury, Block propouští proto, aby postavil firmu budoucnosti. A je to budoucnost, kde lidé jsou pouze periferiemi systému, který řídí stroje.</p>
+
+  <p>Jestli jste nečetli příspěvek Jacka Dorseyho <a href="https://fortune.com/2026/04/02/jack-dorsey-roelof-botha-ai-middle-management/"><em>From Hierarchy to Intelligence</em></a> — dejte si to. Prochází 3 000 let historie, aby se dostal do bodu, kdy lidé už nemohou stačit tempu, kterým zpracovávají mašiny informace.</p>
+
+  <h2>Proč vůbec existuje hierarchie</h2>
+
+  <p>Základní premisa je jednoduchá a vychází z teorie informace:</p>
+
+  <p>Římané dobře věděli, že jeden manažer dokáže uřídit pouze omezenou skupinu lidí. Jak škálovali? Hierarchicky. 8 vojáků ve stanu — <em>contubernium</em> — vedených jedním <em>decanus</em>. 10 contubernií tvoří centurii (80 mužů) pod jedním centurionem. 6 centurií tvoří kohortu (480 mužů). 10 kohort tvoří legii (~5 200 mužů). Z 8 lidí ve stanu na 5 000+ bojeschopnou armádu — čistě přes vrstvy managementu, kde každý vedl jen tolik lidí, kolik reálně dokázal řídit.</p>
+
+  <p>Fast forward k dnešnímu dni — skauti mají družiny po sedmi lidech, two pizza team cca 8, Millerovo magické číslo říká 7. Jakákoliv organizace, kterou dnes vidíme, škáluje po týmech o cca tomto počtu a hlavní důvod je potřeba vytvářet organizační výhybky pro pohyb informací v organizaci.</p>
+
+  <p>Dorsey říká, že tohle je překonaná potřeba — přežijou firmy, které se pohybují rychle a informační prostředníci mezi vykonavatelem hodnoty a řídícími pracovníky nepřidávají v tomto žádnou hodnotu.</p>
+
+  <div class="callout callout-red">
+    <p>Ano — jestli jste si mysleli, že jako middle manager v jakékoliv organizaci máte zaděláno na dlouhou a spokojenou kariéru: <strong>Nemáte.</strong> V očích progresivních manažerů jste brzdou v rozvoji jejich společnosti.</p>
+  </div>
+
+  <h2>Stav AI — a co nás čeká tento rok</h2>
+
+  <p>Když se ohlédnu po českém rybníčku, tak člověk má pocit, že se tu nic neděje — kapitáni českého businessu se chlubí, jak používají AI. Každý má svého kopilota, se kterým si „povídá". Heuréka propustila „nízké desítky lidí" a stát investoval do AI Gigafactory na hardwaru, který bude pravděpodobně zastaralý už v době, kdy se investice zvládne realizovat. Za mě situace, kdy se stále tančí na palubě Titaniku a nikdo si nechce přiznat, co se bude dít.</p>
+
+  <p>V únoru Anthropic a OpenAI vydali nové modely, které přinejmenším za mě byly pomyslným rubikonem pro AI — tyto modely totiž už byly tak kvalitní, že zvládají úlohy jako coding přinejmenším stejně tak dobře jako kvalitní vývojář. Odhadoval bych, že kvalita výstupů odpovídá specialistovi zhruba o IQ 130. To v podstatě potvrdila i OpenAI, když oznámila, že GPT-5.3-Codex byl první model, který byl napsán vesměs za použití umělé inteligence.</p>
+
+  <p>Oba tyto fakta jsou zásadní — za prvé, <span class="dp">IQ 130</span> cca odpovídá tomu, že model zvládne plnit tasky lépe než cca 97,7 % lidí. Druhý fakt znamená, že vývoj AI modelů bude teď už jen rychlejší, protože je už jen faktor dostupného množství výpočetní kapacity, energie a množství zpracovaných dat.</p>
+
+  <h2>Jak se to dotkne vaší práce</h2>
+
+  <p>Jestli vás zajímá, jak se to dotkne vaší práce — existují na to výzkumy. OpenAI provádí výzkum GDP Evals, kde porovnává výkon profesionála v daném oboru (např. obchodní ředitel s 15 lety zkušeností v mezinárodní firmě) s jejich modelem. Prochází lidské profese jednu po druhé a měří, kde AI překonává člověka. Ne metaforicky — doslova. V projektu GDPval jsme analyzovali <span class="dp">44 profesí</span> podle dat amerického Bureau of Labor Statistics a slepých expertních hodnocení kvality AI výstupů proti lidským.</p>
+
+  <p>Data naleznete v exhibitu, ale vyhynulé profese podle dat z prosince minulého roku (prehistorie): Obchodní ředitelé — <span class="dp">80 %</span> tasků zvládne AI lépe. SW inženýři — <span class="dp">70 %</span>. A Gen/OPS managers… <span class="dp">67 %</span>, zároveň největší segment z pohledu finančního objemu — takže jasný target na takeover.</p>
+
+</div><!-- break out of article for matrix -->
+
+<!-- ═══ EXHIBIT: GDPval Priority Matrix ═══ -->
+<div class="matrix-breakout">
+  <div class="priority-matrix">
+  <div class="matrix-section">
+    <div class="section-title">Profession Displacement Risk Matrix</div>
+    <div class="section-subtitle">Velikost bubliny = celková americká kompenzace ($mld, BLS OES 2024) · Osa Y = ohrožená kompenzace · Osa X = úspěšnost nejlepšího AI modelu (GDPval) · Barva = odvětví</div>
+
+    <div class="matrix-container" style="padding-left: 54px;">
+      <div class="axis-label-y">OHROŽENÁ KOMPENZACE ($B)  →</div>
+
+      <div class="matrix-grid">
+        <!-- Quadrants -->
+        <div class="quadrant q-tl"><span class="quadrant-label">PROTECTED<br>VALUE</span></div>
+        <div class="quadrant q-tr"><span class="quadrant-label">HIGHEST<br>RISK</span></div>
+        <div class="quadrant q-bl"><span class="quadrant-label">SAFE<br>HARBOR</span></div>
+        <div class="quadrant q-br"><span class="quadrant-label">ALREADY<br>DISRUPTING</span></div>
+
+        <!-- Midlines -->
+        <div class="midline-h"></div>
+        <div class="midline-v"></div>
+
+        <!-- Axis decorations -->
+        <div class="axis-arrow-x">→</div>
+        <div class="axis-arrow-y">↑</div>
+        <div class="tick-label tick-x-low">0% — Human Wins</div>
+
+        <div class="tick-label tick-x-high">AI Wins — 100%</div>
+        <div class="tick-label tick-y-low">~$8B</div>
+        <div class="tick-label tick-y-high">~$477B</div>
+
+        <!-- ═══ PROFESSION BUBBLES — FEB 2026 · AI vs HUMAN WORK ═══ -->
+        <!-- COLOR = INDUSTRY SECTOR · SIZE = Total Compensation ($B) · X = AI Win Rate (GDPval) -->
+
+        <!-- General and Operations Managers — $477B — Maloobchod -->
+        <div class="bubble" style="width:80px; height:80px; left:calc(65.3% - 40px); top:calc(8.0% - 40px); background:#F472B6; color:black; box-shadow:0 0 14px rgba(244,114,182,0.35);">
+          <span class="bubble-text" style="font-size:9.5px;">Provozní<br>ředitelé</span>
+          <div class="tooltip"><div class="tt-head">Provozní ředitelé</div><div class="tt-meta"><span>Maloobchod</span><span class="tt-val">$477 mld</span><span>Win Rate: <span class="tt-val">67 %</span></span><span>Vede: Claude</span></div><div class="tt-body"><p>Největší cíl AI nahrazení v celé ekonomice — sama tato role představuje více ohrožených kompenzací než celé sektory. AI zvládá znalostní polovinu (analytika, prognózy, reporting), zatímco fyzická polovina (přítomnost na místě, vedení týmů) vytváří částečný obranný val.</p><p>GPT-5 následuje s 57 %. Očekávejte 30–40% nárůst produktivity a výrazný tlak na stavy.</p></div></div>
+        </div>
+
+        <!-- Registered Nurses — $323B — Zdravotnictví -->
+        <div class="bubble" style="width:73px; height:73px; left:calc(38.3% - 36px); top:calc(18.5% - 36px); background:#50D2D2; color:black; box-shadow:0 0 14px rgba(80,210,210,0.35);">
+          <span class="bubble-text" style="font-size:9.1px;">Zdravotní<br>sestry</span>
+          <div class="tooltip"><div class="tt-head">Zdravotní sestry</div><div class="tt-meta"><span>Zdravotnictví</span><span class="tt-val">$323 mld</span><span>Win Rate: <span class="tt-val">37 %</span></span><span>Vede: Claude</span></div><div class="tt-body"><p>Pevnost lidské práce — fyzická péče o pacienty vytváří neprůstřelný obranný val. Lidé dominují v péči u lůžka, klinickém úsudku a interakci s pacientem.</p><p>Čelí robotické disrupci, ne LLM — na horizontu 10–20 let. Zdravotnictví: pevnost za $323 mld + kontestovaná zóna za $119 mld (Med/Health Managers a Nurse Practitioners).</p></div></div>
+        </div>
+
+        <!-- Software Developers — $239B — Profesní služby -->
+        <div class="bubble" style="width:68px; height:68px; left:calc(68.0% - 34px); top:calc(26.6% - 34px); background:#FF6B6B; color:black; box-shadow:0 0 14px rgba(255,107,107,0.35);">
+          <span class="bubble-text" style="font-size:8.8px;">SW<br>vývojáři</span>
+          <div class="tooltip"><div class="tt-head">SW vývojáři</div><div class="tt-meta"><span>Profesní služby</span><span class="tt-val">$239 mld</span><span>Win Rate: <span class="tt-val">70 %</span></span><span>Vede: Claude &amp; o3</span></div><div class="tt-body"><p>Potvrzený cíl nahrazení. AI coding agenti (Claude Code, Codex, Cursor) jsou vektorem. 30 % lidská výhoda (komplexní architektura, cross-system debugging, doménová expertíza) přetrvá, ale produktivita na vývojáře se zdvojnásobí.</p><p>GPT-4o dosahuje pouhých 30 %, což ukazuje masivní rozdíly v kvalitě modelů. Časní adoptoři frontier modelů získávají 2–3× produktivní výhodu.</p></div></div>
+        </div>
+
+        <!-- Financial Managers — $148B — Finance a pojišťovnictví -->
+        <div class="bubble" style="width:62px; height:62px; left:calc(33.8% - 31px); top:calc(39.5% - 31px); background:#EBA52D; color:black; box-shadow:0 0 14px rgba(235,165,45,0.35);">
+          <span class="bubble-text" style="font-size:8.4px;">Finanční<br>ředitelé</span>
+          <div class="tooltip"><div class="tt-head">Finanční ředitelé</div><div class="tt-meta"><span>Finance a pojišťovnictví</span><span class="tt-val">$148 mld</span><span>Win Rate: <span class="tt-val">32 %</span></span><span>Vede: Claude</span></div><div class="tt-body"><p>Pevně na lidském území. Profesní úsudek, regulatorní komplexita a klientské vztahy vytvářejí trvalý obranný val.</p><p>Spolu s účetními ($135 mld) a právníky ($137 mld) tvoří $392 mld kompenzací, kde AI augmentuje, ale nenahrazuje.</p></div></div>
+        </div>
+
+        <!-- Lawyers — $137B — Profesní služby -->
+        <div class="bubble" style="width:61px; height:61px; left:calc(46.4% - 30px); top:calc(41.6% - 30px); background:#FF6B6B; color:black; box-shadow:0 0 14px rgba(255,107,107,0.35);">
+          <span class="bubble-text" style="font-size:8.3px;">Právníci</span>
+          <div class="tooltip"><div class="tt-head">Právníci</div><div class="tt-meta"><span>Profesní služby</span><span class="tt-val">$137 mld</span><span>Win Rate: <span class="tt-val">46 %</span></span><span>Vede: Claude &amp; GPT-5</span></div><div class="tt-body"><p>Těsně pod 50 % — stále na lidském území. Regulatorní složitost, profesní standardy a klientská důvěra brzdí nahrazení.</p><p>Součást $392 mld bloku profesí založených na úsudku. AI augmentuje právní rešerše a přípravu dokumentů, ale klíčový profesní úsudek zatím nenahradí.</p></div></div>
+        </div>
+
+        <!-- Accountants and Auditors — $135B — Profesní služby -->
+        <div class="bubble" style="width:61px; height:61px; left:calc(26.6% - 30px); top:calc(41.8% - 30px); background:#FF6B6B; color:black; box-shadow:0 0 14px rgba(255,107,107,0.35);">
+          <span class="bubble-text" style="font-size:8.3px;">Účetní</span>
+          <div class="tooltip"><div class="tt-head">Účetní</div><div class="tt-meta"><span>Profesní služby</span><span class="tt-val">$135 mld</span><span>Win Rate: <span class="tt-val">24 %</span></span><span>Vede: Claude</span></div><div class="tt-body"><p>V rozporu s populárním narativem — lidští experti vyhrávají 76 % slepých hodnocení. Regulatorní komplexita, profesní úsudek a klientské vztahy vytvářejí trvalé lidské výhody.</p><p>Spolu s Financial Managers ($148 mld) a Lawyers ($137 mld) tvoří $392 mld pod hranicí 50 %. Narativ „AI nahradí white-collar profesionály" zatím není podpořen daty.</p></div></div>
+        </div>
+
+        <!-- Customer Service Representatives — $124B — Finance a pojišťovnictví -->
+        <div class="bubble" style="width:60px; height:60px; left:calc(58.1% - 30px); top:calc(44.3% - 30px); background:#EBA52D; color:black; box-shadow:0 0 14px rgba(235,165,45,0.35);">
+          <span class="bubble-text" style="font-size:8.2px;">Zákaznický<br>servis</span>
+          <div class="tooltip"><div class="tt-head">Zákaznický servis</div><div class="tt-meta"><span>Finance a pojišťovnictví</span><span class="tt-val">$124 mld</span><span>Win Rate: <span class="tt-val">59 %</span></span><span>Vede: GPT-5</span></div><div class="tt-body"><p>Klarna nahradila 700 zákaznických agentů jedním AI systémem — a to je teprve začátek. Strukturované, opakující se interakce jsou ideální target pro AI.</p><p>Nad 50 % — nahrazení v transakčních scénářích již probíhá.</p></div></div>
+        </div>
+
+        <!-- Computer and Info Systems Managers — $121B — Profesní služby -->
+        <div class="bubble" style="width:60px; height:60px; left:calc(51.8% - 30px); top:calc(44.8% - 30px); background:#FF6B6B; color:black; box-shadow:0 0 14px rgba(255,107,107,0.35);">
+          <span class="bubble-text" style="font-size:8.2px;">IT<br>ředitelé</span>
+          <div class="tooltip"><div class="tt-head">IT ředitelé</div><div class="tt-meta"><span>Profesní služby</span><span class="tt-val">$121 mld</span><span>Win Rate: <span class="tt-val">52 %</span></span><span>Vede: GPT-5</span></div><div class="tt-body"><p>Těsně nad hranicí 50 % — na hraně mezi lidskou a AI doménou. Znalostní složka role (technická strategie, vendor management, reporting) je zranitelná.</p><p>Leadership a organizační politika zůstávají lidskou doménou.</p></div></div>
+        </div>
+
+        <!-- Project Management Specialists — $109B — Profesní služby -->
+        <div class="bubble" style="width:59px; height:59px; left:calc(42.8% - 29px); top:calc(46.2% - 29px); background:#FF6B6B; color:black; box-shadow:0 0 14px rgba(255,107,107,0.35);">
+          <span class="bubble-text" style="font-size:8.2px;">Projektoví<br>manažeři</span>
+          <div class="tooltip"><div class="tt-head">Projektoví manažeři</div><div class="tt-meta"><span>Profesní služby</span><span class="tt-val">$109 mld</span><span>Win Rate: <span class="tt-val">42 %</span></span><span>Vede: Claude</span></div><div class="tt-body"><p>Pod 50 % — koordinační, vztahová a kontextová složka práce drží lidskou výhodu. AI augmentuje plánování a tracking, ale řízení stakeholderů a řešení konfliktů zůstává lidské.</p></div></div>
+        </div>
+
+        <!-- First-Line Sup. Office/Admin Support — $107B — Zdravotnictví -->
+        <div class="bubble" style="width:59px; height:59px; left:calc(41.9% - 29px); top:calc(49.7% - 29px); background:#50D2D2; color:black; box-shadow:0 0 14px rgba(80,210,210,0.35);">
+          <span class="bubble-text" style="font-size:8.2px;">Vedoucí<br>kanceláří</span>
+          <div class="tooltip"><div class="tt-head">Vedoucí kanceláří</div><div class="tt-meta"><span>Zdravotnictví</span><span class="tt-val">$107 mld</span><span>Win Rate: <span class="tt-val">41 %</span></span><span>Vede: Claude</span></div><div class="tt-body"><p>Pod 50 % — koordinace fyzického provozu a lidského kontextu drží lidskou výhodu. Administrativní složka je zranitelná, ale přímé vedení týmů na místě zůstává lidskou doménou.</p></div></div>
+        </div>
+
+        <!-- Sales Reps Wholesale (Except Tech/Sci) — $103B — Velkoobchod -->
+        <div class="bubble" style="width:59px; height:59px; left:calc(66.2% - 29px); top:calc(49.2% - 29px); background:#A78BFA; color:black; box-shadow:0 0 14px rgba(167,139,250,0.35);">
+          <span class="bubble-text" style="font-size:8.2px;">Obchodní<br>zástupci</span>
+          <div class="tooltip"><div class="tt-head">Obchodní zástupci</div><div class="tt-meta"><span>Velkoobchod</span><span class="tt-val">$103 mld</span><span>Win Rate: <span class="tt-val">68 %</span></span><span>Vede: GPT-5</span></div><div class="tt-body"><p>Velkoobchod je nejzranitelnější sektor podle dat na úrovni profesí. AI exceluje ve strukturovaných prodejních procesech.</p><p>Spolu s Sales Managers ($97 mld, 79 %) tvoří $200 mld s úspěšností AI nad 65 %. Čistě transakční prodej čelí okamžitému nahrazení.</p></div></div>
+        </div>
+
+        <!-- Sales Managers — $97B — Velkoobchod -->
+        <div class="bubble" style="width:58px; height:58px; left:calc(76.1% - 29px); top:calc(50.3% - 29px); background:#A78BFA; color:black; box-shadow:0 0 14px rgba(167,139,250,0.35);">
+          <span class="bubble-text" style="font-size:8.1px;">Obchodní<br>ředitelé</span>
+          <div class="tooltip"><div class="tt-head">Obchodní ředitelé</div><div class="tt-meta"><span>Velkoobchod</span><span class="tt-val">$97 mld</span><span>Win Rate: <span class="tt-val">79 %</span></span><span>Vede: GPT-5</span></div><div class="tt-body"><p>Nejvyšší úspěšnost AI mezi profesemi přesahujícími $50 mld. Prodej je ground zero AI nahrazení — spolu se Sales Reps ($103 mld, 68 %) a Retail Supervisors ($58 mld, 59 %) tvoří $258 mld s nejvyšší koncentrací nad 60 %.</p><p>CRM + AI copiloti zvládají prospecting, pipeline management a follow-upy na nadlidské úrovni.</p></div></div>
+        </div>
+
+        <!-- Medical/Health Services Managers — $78B — Zdravotnictví -->
+        <div class="bubble" style="width:56px; height:56px; left:calc(63.5% - 28px); top:calc(53.0% - 28px); background:#50D2D2; color:black; box-shadow:0 0 14px rgba(80,210,210,0.35);">
+          <span class="bubble-text" style="font-size:8.0px;">Vedoucí<br>zdravot.</span>
+          <div class="tooltip"><div class="tt-head">Vedoucí zdravotnictví</div><div class="tt-meta"><span>Zdravotnictví</span><span class="tt-val">$78 mld</span><span>Win Rate: <span class="tt-val">65 %</span></span><span>Vede: Claude</span></div><div class="tt-body"><p>Administrativní a strategická vrstva zdravotnictví je již zranitelná. Spolu s Nurse Practitioners ($41 mld, 56 %) tvoří $119 mld kontestovanou zónu.</p><p>HIPAA a klinické licence zpomalují, ale nebrání adopci AI-asistované diagnostiky a administrativních workflow.</p></div></div>
+        </div>
+
+        <!-- First-Line Sup. Retail Sales Workers — $58B — Maloobchod -->
+        <div class="bubble" style="width:54px; height:54px; left:calc(58.1% - 27px); top:calc(55.5% - 27px); background:#F472B6; color:black; box-shadow:0 0 14px rgba(244,114,182,0.35);">
+          <span class="bubble-text" style="font-size:7.9px;">Vedoucí<br>maloobch.</span>
+          <div class="tooltip"><div class="tt-head">Vedoucí maloobchodu</div><div class="tt-meta"><span>Maloobchod</span><span class="tt-val">$58 mld</span><span>Win Rate: <span class="tt-val">59 %</span></span><span>Vede: Claude</span></div><div class="tt-body"><p>Nad 50 % — součást prodejního komplexu ($258 mld) čelícího okamžité disrupci. AI zvládá scheduling, inventory management a reporting.</p></div></div>
+        </div>
+
+        <!-- Securities/Commodities/Financial Svc Agents — $52B — Finance a pojišťovnictví -->
+        <div class="bubble" style="width:53px; height:53px; left:calc(42.8% - 26px); top:calc(57.8% - 26px); background:#EBA52D; color:black; box-shadow:0 0 14px rgba(235,165,45,0.35);">
+          <span class="bubble-text" style="font-size:7.8px;">Finanční<br>agenti</span>
+          <div class="tooltip"><div class="tt-head">Finanční agenti</div><div class="tt-meta"><span>Finance a pojišťovnictví</span><span class="tt-val">$52 mld</span><span>Win Rate: <span class="tt-val">42 %</span></span><span>Vede: Claude</span></div><div class="tt-body"><p>Pod 50 % — regulatorní prostředí a klientské vztahy drží lidskou výhodu. AI augmentuje analýzy a compliance, ale důvěra a profesní úsudek zůstávají klíčové.</p></div></div>
+        </div>
+
+        <!-- First-Line Sup. Production Workers — $51B — Výroba -->
+        <div class="bubble" style="width:53px; height:53px; left:calc(57.2% - 26px); top:calc(59.1% - 26px); background:#9B7DFF; color:white; box-shadow:0 0 14px rgba(155,125,255,0.35);">
+          <span class="bubble-text" style="font-size:7.8px;">Vedoucí<br>výroby</span>
+          <div class="tooltip"><div class="tt-head">Vedoucí výroby</div><div class="tt-meta"><span>Výroba</span><span class="tt-val">$51 mld</span><span>Win Rate: <span class="tt-val">58 %</span></span><span>Vede: Claude</span></div><div class="tt-body"><p>Nad 50 % — znalostní složka (plánování, reporting, optimalizace) je zranitelná. Fyzická přítomnost na výrobní lince vytváří částečný obranný val, ale AI přebírá analytickou a plánovací vrstvu.</p></div></div>
+        </div>
+
+        <!-- Pharmacists — $45B — Maloobchod -->
+        <div class="bubble" style="width:52px; height:52px; left:calc(28.4% - 26px); top:calc(59.5% - 26px); background:#F472B6; color:black; box-shadow:0 0 14px rgba(244,114,182,0.35);">
+          <span class="bubble-text" style="font-size:7.8px;">Lékárníci</span>
+          <div class="tooltip"><div class="tt-head">Lékárníci</div><div class="tt-meta"><span>Maloobchod</span><span class="tt-val">$45 mld</span><span>Win Rate: <span class="tt-val">26 %</span></span><span>Vede: Claude</span></div><div class="tt-body"><p>Pevně v lidské doméně. Klinický úsudek, licenční bariéry a přímý kontakt s pacientem vytváří neprůstřelný obranný val.</p><p>LLM disrupce nehrozí.</p></div></div>
+        </div>
+
+        <!-- Compliance Officers — $34B — Státní správa -->
+        <div class="bubble" style="width:51px; height:51px; left:calc(67.1% - 25px); top:calc(63.0% - 25px); background:#FF8C42; color:black; box-shadow:0 0 14px rgba(255,140,66,0.35);">
+          <span class="bubble-text" style="font-size:7.7px;">Compliance<br>manažeři</span>
+          <div class="tooltip"><div class="tt-head">Compliance manažeři</div><div class="tt-meta"><span>Státní správa</span><span class="tt-val">$34 mld</span><span>Win Rate: <span class="tt-val">69 %</span></span><span>Vede: GPT-5</span></div><div class="tt-body"><p>Mezi nejrychleji mizejícími profesemi — menší kompenzační fond, ale velmi vysoká úspěšnost AI. AI generuje, edituje a reviduje regulatorní dokumenty v kvalitě blízké expertům.</p><p>Rychlá per-capita disrupce.</p></div></div>
+        </div>
+
+        <!-- Administrative Services Managers — $32B — Státní správa -->
+        <div class="bubble" style="width:50px; height:50px; left:calc(60.8% - 25px); top:calc(63.6% - 25px); background:#FF8C42; color:black; box-shadow:0 0 14px rgba(255,140,66,0.35);">
+          <span class="bubble-text" style="font-size:7.6px;">Vedoucí<br>admin.</span>
+          <div class="tooltip"><div class="tt-head">Vedoucí administrativy</div><div class="tt-meta"><span>Státní správa</span><span class="tt-val">$32 mld</span><span>Win Rate: <span class="tt-val">62 %</span></span><span>Vede: Claude</span></div><div class="tt-body"><p>Nad 60 % — administrativní koordinace a reporting jsou přímým cílem AI automatizace. Fyzická přítomnost a lidský kontext zpomalují, ale nezastaví nahrazení.</p></div></div>
+        </div>
+
+        <!-- Property/RE/Community Assn Managers — $25B — Nemovitosti -->
+        <div class="bubble" style="width:49px; height:49px; left:calc(35.6% - 24px); top:calc(66.8% - 24px); background:#4ADE80; color:black; box-shadow:0 0 14px rgba(74,222,128,0.35);">
+          <span class="bubble-text" style="font-size:7.6px;">Správci<br>nemovitostí</span>
+          <div class="tooltip"><div class="tt-head">Správci nemovitostí</div><div class="tt-meta"><span>Nemovitosti</span><span class="tt-val">$25 mld</span><span>Win Rate: <span class="tt-val">34 %</span></span><span>Vede: Claude</span></div><div class="tt-body"><p>Pod 50 % — fyzická přítomnost, vztahy s nájemci a lokální kontext chrání tuto roli. AI augmentuje administrativu a reporting.</p></div></div>
+        </div>
+
+        <!-- Producers and Directors — $17B — Informační technologie -->
+        <div class="bubble" style="width:47px; height:47px; left:calc(32.9% - 23px); top:calc(71.5% - 23px); background:#38BDF8; color:black; box-shadow:0 0 14px rgba(56,189,248,0.35);">
+          <span class="bubble-text" style="font-size:7.4px;">Producenti<br>&amp; režiséři</span>
+          <div class="tooltip"><div class="tt-head">Producenti a režiséři</div><div class="tt-meta"><span>Informační technologie</span><span class="tt-val">$17 mld</span><span>Win Rate: <span class="tt-val">31 %</span></span><span>Vede: Claude</span></div><div class="tt-body"><p>Pod 50 % — kreativní vize, leadership a koordinace lidí drží lidskou výhodu. AI augmentuje pre-produkci a post-produkci, ale kreativní řízení zůstává lidské.</p></div></div>
+        </div>
+
+        <!-- Editors — $8B — Informační technologie -->
+        <div class="bubble" style="width:45px; height:45px; left:calc(72.5% - 22px); top:calc(80.0% - 22px); background:#38BDF8; color:black; box-shadow:0 0 14px rgba(56,189,248,0.35);">
+          <span class="bubble-text" style="font-size:7.3px;">Editoři</span>
+          <div class="tooltip"><div class="tt-head">Editoři</div><div class="tt-meta"><span>Informační technologie</span><span class="tt-val">$8 mld</span><span>Win Rate: <span class="tt-val">75 %</span></span><span>Vede: GPT-5</span></div><div class="tt-body"><p>Mezi nejrychleji mizejícími profesemi. Menší kompenzační fond, ale mezi nejvyššími úspěšnostmi AI.</p><p>AI generuje, edituje a reviduje obsah v kvalitě blízké expertům. Nejrychlejší zmenšování jako procento pracovní síly.</p></div></div>
+        </div>
+
+
+      </div>
+
+      <div class="axis-label-x">ÚSPĚŠNOST AI  (Nejlepší model, GDPval expertní preference)  →</div>
+    </div>
+
+    <!-- Legend -->
+    <div class="legend-area">
+      <div class="legend-title">Barva bubliny = Odvětví</div>
+      <div class="legend-grid" style="grid-template-columns: 1fr 1fr 1fr; gap: 8px 20px;">
+        <div class="legend-item">
+          <div class="legend-dot" style="background: #FF6B6B; box-shadow: 0 0 6px #FF6B6B66;"></div>
+          <div class="legend-text"><strong style="color: #FF6B6B;">Profesní služby</strong></div>
+        </div>
+        <div class="legend-item">
+          <div class="legend-dot" style="background: #EBA52D; box-shadow: 0 0 6px #EBA52D66;"></div>
+          <div class="legend-text"><strong style="color: #EBA52D;">Finance a pojišťovnictví</strong></div>
+        </div>
+        <div class="legend-item">
+          <div class="legend-dot" style="background: #50D2D2; box-shadow: 0 0 6px #50D2D266;"></div>
+          <div class="legend-text"><strong style="color: #50D2D2;">Zdravotnictví</strong></div>
+        </div>
+        <div class="legend-item">
+          <div class="legend-dot" style="background: #9B7DFF; box-shadow: 0 0 6px #9B7DFF66;"></div>
+          <div class="legend-text"><strong style="color: #9B7DFF;">Výroba</strong></div>
+        </div>
+        <div class="legend-item">
+          <div class="legend-dot" style="background: #FF8C42; box-shadow: 0 0 6px #FF8C4266;"></div>
+          <div class="legend-text"><strong style="color: #FF8C42;">Státní správa</strong></div>
+        </div>
+        <div class="legend-item">
+          <div class="legend-dot" style="background: #4ADE80; box-shadow: 0 0 6px #4ADE8066;"></div>
+          <div class="legend-text"><strong style="color: #4ADE80;">Nemovitosti</strong></div>
+        </div>
+        <div class="legend-item">
+          <div class="legend-dot" style="background: #F472B6; box-shadow: 0 0 6px #F472B666;"></div>
+          <div class="legend-text"><strong style="color: #F472B6;">Maloobchod</strong></div>
+        </div>
+        <div class="legend-item">
+          <div class="legend-dot" style="background: #A78BFA; box-shadow: 0 0 6px #A78BFA66;"></div>
+          <div class="legend-text"><strong style="color: #A78BFA;">Velkoobchod</strong></div>
+        </div>
+        <div class="legend-item">
+          <div class="legend-dot" style="background: #38BDF8; box-shadow: 0 0 6px #38BDF866;"></div>
+          <div class="legend-text"><strong style="color: #38BDF8;">Informační technologie</strong></div>
+        </div>
+      </div>
+
+      <!-- QUADRANT DEFINITIONS -->
+      <div class="legend-title" style="margin-top: 20px;">Definice kvadrantů</div>
+      <div class="legend-grid">
+        <div class="legend-item">
+          <div class="legend-dot" style="background: #12100A; border: 1px solid var(--revolt-yellow);"></div>
+          <div class="legend-text"><strong>Nejvyšší riziko (vpravo nahoře):</strong> Vysoká kompenzace + vysoká automatizovatelnost. Tyto profese čelí strukturálnímu nahrazení AI v blízké době.</div>
+        </div>
+        <div class="legend-item">
+          <div class="legend-dot" style="background: #0A1210; border: 1px solid var(--revolt-turq);"></div>
+          <div class="legend-text"><strong>Chráněná hodnota (vlevo nahoře):</strong> Vysoká kompenzace, ale obtížně automatizovatelné. Fyzická přítomnost nebo regulace vytváří lidský obranný val.</div>
+        </div>
+        <div class="legend-item">
+          <div class="legend-dot" style="background: #0A0C12; border: 1px solid var(--revolt-dgray);"></div>
+          <div class="legend-text"><strong>Už se disruptuje (vpravo dole):</strong> Nižší kompenzace, vysoká automatizovatelnost. AI tyto role nahrazuje již dnes.</div>
+        </div>
+        <div class="legend-item">
+          <div class="legend-dot" style="background: #120A0A; border: 1px solid #444;"></div>
+          <div class="legend-text"><strong>Bezpečný přístav (vlevo dole):</strong> Nižší kompenzace + obtížně automatizovatelné. Tyto profese čelí nejnižšímu krátkodobému riziku.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Recommended Actions -->
+
+
+    <details class="toggle" style="padding: 0 56px;">
+      <summary>Zobrazit kompletní data: 44 profesí seřazených podle úspěšnosti AI</summary>
+  <!-- Profession Ranking Chart -->
+  <div style="padding:32px 56px 24px; border-top:1px solid #1C1C1C;">
+    <div class="section-title">Žebříček profesí — Úspěšnost AI podle povolání</div>
+    <div style="font-size:12px; color:#5A646E; margin-bottom:12px;">Seřazeno podle nejvyššího párového expertního skóre (GDPval). Sloupec = úspěšnost vítězného modelu. Čtverec = odvětví.</div>
+
+    <!-- Model Legend -->
+    <div style="margin-bottom:6px; display:flex; flex-wrap:wrap; gap:4px; align-items:center;">
+      <span style="font-size:9px; color:#5A646E; font-weight:700; margin-right:6px; text-transform:uppercase; letter-spacing:1px;">Model:</span>
+        <span style="display:inline-flex; align-items:center; gap:4px; margin-right:14px;"><span style="width:10px; height:10px; border-radius:2px; background:#6B9BD2; display:inline-block;"></span><span style="font-size:9px; color:#D2E1DC;">gpt-4o (0)</span></span>
+        <span style="display:inline-flex; align-items:center; gap:4px; margin-right:14px;"><span style="width:10px; height:10px; border-radius:2px; background:#4CAF50; display:inline-block;"></span><span style="font-size:9px; color:#D2E1DC;">gemini (0)</span></span>
+        <span style="display:inline-flex; align-items:center; gap:4px; margin-right:14px;"><span style="width:10px; height:10px; border-radius:2px; background:#FFC107; display:inline-block;"></span><span style="font-size:9px; color:#D2E1DC;">grok (1)</span></span>
+        <span style="display:inline-flex; align-items:center; gap:4px; margin-right:14px;"><span style="width:10px; height:10px; border-radius:2px; background:#FF6D00; display:inline-block;"></span><span style="font-size:9px; color:#D2E1DC;">o4-mini (0)</span></span>
+        <span style="display:inline-flex; align-items:center; gap:4px; margin-right:14px;"><span style="width:10px; height:10px; border-radius:2px; background:#E91E63; display:inline-block;"></span><span style="font-size:9px; color:#D2E1DC;">o3 (2)</span></span>
+        <span style="display:inline-flex; align-items:center; gap:4px; margin-right:14px;"><span style="width:10px; height:10px; border-radius:2px; background:#9C27B0; display:inline-block;"></span><span style="font-size:9px; color:#D2E1DC;">gpt-5 (13)</span></span>
+        <span style="display:inline-flex; align-items:center; gap:4px; margin-right:14px;"><span style="width:10px; height:10px; border-radius:2px; background:#F44336; display:inline-block;"></span><span style="font-size:9px; color:#D2E1DC;">claude (28)</span></span>
+    </div>
+    <!-- Sector Legend -->
+    <div style="margin-bottom:20px; display:flex; flex-wrap:wrap; gap:4px; align-items:center;">
+      <span style="font-size:9px; color:#5A646E; font-weight:700; margin-right:6px; text-transform:uppercase; letter-spacing:1px;">Sector:</span>
+        <span style="display:inline-flex; align-items:center; gap:4px; margin-right:12px;"><span style="width:8px; height:8px; border-radius:2px; background:#4ADE80; display:inline-block;"></span><span style="font-size:9px; color:#5A646E;">Nemovitosti</span></span>
+        <span style="display:inline-flex; align-items:center; gap:4px; margin-right:12px;"><span style="width:8px; height:8px; border-radius:2px; background:#9B7DFF; display:inline-block;"></span><span style="font-size:9px; color:#5A646E;">Výroba</span></span>
+        <span style="display:inline-flex; align-items:center; gap:4px; margin-right:12px;"><span style="width:8px; height:8px; border-radius:2px; background:#FF6B6B; display:inline-block;"></span><span style="font-size:9px; color:#5A646E;">Prof. Services</span></span>
+        <span style="display:inline-flex; align-items:center; gap:4px; margin-right:12px;"><span style="width:8px; height:8px; border-radius:2px; background:#FF8C42; display:inline-block;"></span><span style="font-size:9px; color:#5A646E;">Státní správa</span></span>
+        <span style="display:inline-flex; align-items:center; gap:4px; margin-right:12px;"><span style="width:8px; height:8px; border-radius:2px; background:#50D2D2; display:inline-block;"></span><span style="font-size:9px; color:#5A646E;">Healthcare</span></span>
+        <span style="display:inline-flex; align-items:center; gap:4px; margin-right:12px;"><span style="width:8px; height:8px; border-radius:2px; background:#EBA52D; display:inline-block;"></span><span style="font-size:9px; color:#5A646E;">Finance</span></span>
+        <span style="display:inline-flex; align-items:center; gap:4px; margin-right:12px;"><span style="width:8px; height:8px; border-radius:2px; background:#F472B6; display:inline-block;"></span><span style="font-size:9px; color:#5A646E;">Retail</span></span>
+        <span style="display:inline-flex; align-items:center; gap:4px; margin-right:12px;"><span style="width:8px; height:8px; border-radius:2px; background:#A78BFA; display:inline-block;"></span><span style="font-size:9px; color:#5A646E;">Wholesale</span></span>
+        <span style="display:inline-flex; align-items:center; gap:4px; margin-right:12px;"><span style="width:8px; height:8px; border-radius:2px; background:#38BDF8; display:inline-block;"></span><span style="font-size:9px; color:#5A646E;">Informační technologie</span></span>
+    </div>
+
+    <div style="max-width:1000px; position:relative;">
+      <!-- Gridline header -->
+      <div style="display:flex; align-items:flex-end; height:20px; margin-bottom:2px;">
+        <div style="width:260px; flex-shrink:0;"></div>
+        <div style="width:18px; flex-shrink:0;"></div>
+        <div style="flex:1; position:relative; height:100%;">
+          <span style="position:absolute; left:11.8%; bottom:0; font-size:8px; color:#3A3A3A; transform:translateX(-50%);">10%</span>
+          <span style="position:absolute; left:23.5%; bottom:0; font-size:8px; color:#3A3A3A; transform:translateX(-50%);">20%</span>
+          <span style="position:absolute; left:35.3%; bottom:0; font-size:8px; color:#3A3A3A; transform:translateX(-50%);">30%</span>
+          <span style="position:absolute; left:47.1%; bottom:0; font-size:8px; color:#3A3A3A; transform:translateX(-50%);">40%</span>
+          <span style="position:absolute; left:58.8%; bottom:0; font-size:8px; color:#3A3A3A; transform:translateX(-50%);">50%</span>
+          <span style="position:absolute; left:70.6%; bottom:0; font-size:8px; color:#3A3A3A; transform:translateX(-50%);">60%</span>
+          <span style="position:absolute; left:82.4%; bottom:0; font-size:8px; color:#3A3A3A; transform:translateX(-50%);">70%</span>
+          <span style="position:absolute; left:94.1%; bottom:0; font-size:8px; color:#3A3A3A; transform:translateX(-50%);">80%</span>
+        </div>
+        <div style="width:70px; flex-shrink:0;"></div>
+      </div>
+      <div style="display:flex; align-items:center; height:26px; background:rgba(255,255,255,0.02);">
+        <div style="width:260px; flex-shrink:0; text-align:right; padding-right:8px; font-size:10px; color:#D2E1DC; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" title="Counter and Rental Clerks">Counter and Rental Clerks</div>
+        <div style="width:10px; height:10px; flex-shrink:0; border-radius:2px; background:#4ADE80; margin-right:8px;" title="Nemovitosti"></div>
+        <div style="flex:1; position:relative; height:100%;">
+          <div style="position:absolute; left:11.8%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:23.5%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:35.3%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:47.1%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:58.8%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:70.6%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:82.4%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:94.1%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:0; top:2px; height:calc(100% - 4px); width:95.3%; background:#F44336; border-radius:0 3px 3px 0; opacity:0.92; transition:opacity 0.2s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.92'"><span style="position:absolute; right:6px; top:50%; transform:translateY(-50%); font-size:8px; font-weight:600; color:rgba(0,0,0,0.7); white-space:nowrap; letter-spacing:0.3px;">claude</span></div>
+          <span style="position:absolute; left:95.3%; top:50%; transform:translate(5px,-50%); font-size:10px; font-weight:600; color:#D2E1DC; white-space:nowrap;">81%</span>
+        </div>
+        <div style="width:70px; flex-shrink:0; text-align:right; font-size:9px; color:#5A646E; padding-right:4px;">$17.4B</div>
+      </div>
+      <div style="display:flex; align-items:center; height:26px; ">
+        <div style="width:260px; flex-shrink:0; text-align:right; padding-right:8px; font-size:10px; color:#D2E1DC; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" title="Sales Managers">Sales Managers</div>
+        <div style="width:10px; height:10px; flex-shrink:0; border-radius:2px; background:#A78BFA; margin-right:8px;" title="Wholesale"></div>
+        <div style="flex:1; position:relative; height:100%;">
+          <div style="position:absolute; left:11.8%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:23.5%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:35.3%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:47.1%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:58.8%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:70.6%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:82.4%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:94.1%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:0; top:2px; height:calc(100% - 4px); width:92.9%; background:#9C27B0; border-radius:0 3px 3px 0; opacity:0.92; transition:opacity 0.2s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.92'"><span style="position:absolute; right:6px; top:50%; transform:translateY(-50%); font-size:8px; font-weight:600; color:rgba(0,0,0,0.7); white-space:nowrap; letter-spacing:0.3px;">gpt-5</span></div>
+          <span style="position:absolute; left:92.9%; top:50%; transform:translate(5px,-50%); font-size:10px; font-weight:600; color:#D2E1DC; white-space:nowrap;">79%</span>
+        </div>
+        <div style="width:70px; flex-shrink:0; text-align:right; font-size:9px; color:#5A646E; padding-right:4px;">$97.2B</div>
+      </div>
+      <div style="display:flex; align-items:center; height:26px; background:rgba(255,255,255,0.02);">
+        <div style="width:260px; flex-shrink:0; text-align:right; padding-right:8px; font-size:10px; color:#D2E1DC; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" title="Shipping, Receiving, and Inventory Clerks">Shipping, Receiving, and Inventory Clerks</div>
+        <div style="width:10px; height:10px; flex-shrink:0; border-radius:2px; background:#9B7DFF; margin-right:8px;" title="Výroba"></div>
+        <div style="flex:1; position:relative; height:100%;">
+          <div style="position:absolute; left:11.8%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:23.5%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:35.3%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:47.1%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:58.8%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:70.6%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:82.4%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:94.1%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:0; top:2px; height:calc(100% - 4px); width:89.4%; background:#F44336; border-radius:0 3px 3px 0; opacity:0.92; transition:opacity 0.2s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.92'"><span style="position:absolute; right:6px; top:50%; transform:translateY(-50%); font-size:8px; font-weight:600; color:rgba(0,0,0,0.7); white-space:nowrap; letter-spacing:0.3px;">claude</span></div>
+          <span style="position:absolute; left:89.4%; top:50%; transform:translate(5px,-50%); font-size:10px; font-weight:600; color:#D2E1DC; white-space:nowrap;">76%</span>
+        </div>
+        <div style="width:70px; flex-shrink:0; text-align:right; font-size:9px; color:#5A646E; padding-right:4px;">$38.5B</div>
+      </div>
+      <div style="display:flex; align-items:center; height:26px; ">
+        <div style="width:260px; flex-shrink:0; text-align:right; padding-right:8px; font-size:10px; color:#D2E1DC; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" title="Editors">Editoři</div>
+        <div style="width:10px; height:10px; flex-shrink:0; border-radius:2px; background:#38BDF8; margin-right:8px;" title="Informační technologie"></div>
+        <div style="flex:1; position:relative; height:100%;">
+          <div style="position:absolute; left:11.8%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:23.5%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:35.3%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:47.1%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:58.8%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:70.6%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:82.4%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:94.1%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:0; top:2px; height:calc(100% - 4px); width:88.2%; background:#9C27B0; border-radius:0 3px 3px 0; opacity:0.92; transition:opacity 0.2s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.92'"><span style="position:absolute; right:6px; top:50%; transform:translateY(-50%); font-size:8px; font-weight:600; color:rgba(0,0,0,0.7); white-space:nowrap; letter-spacing:0.3px;">gpt-5</span></div>
+          <span style="position:absolute; left:88.2%; top:50%; transform:translate(5px,-50%); font-size:10px; font-weight:600; color:#D2E1DC; white-space:nowrap;">75%</span>
+        </div>
+        <div style="width:70px; flex-shrink:0; text-align:right; font-size:9px; color:#5A646E; padding-right:4px;">$8.2B</div>
+      </div>
+      <div style="display:flex; align-items:center; height:26px; background:rgba(255,255,255,0.02);">
+        <div style="width:260px; flex-shrink:0; text-align:right; padding-right:8px; font-size:10px; color:#D2E1DC; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" title="Software Developers">Software Developers</div>
+        <div style="width:10px; height:10px; flex-shrink:0; border-radius:2px; background:#FF6B6B; margin-right:8px;" title="Prof. Services"></div>
+        <div style="flex:1; position:relative; height:100%;">
+          <div style="position:absolute; left:11.8%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:23.5%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:35.3%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:47.1%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:58.8%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:70.6%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:82.4%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:94.1%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:0; top:2px; height:calc(100% - 4px); width:82.4%; background:#E91E63; border-radius:0 3px 3px 0; opacity:0.92; transition:opacity 0.2s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.92'"><span style="position:absolute; right:6px; top:50%; transform:translateY(-50%); font-size:8px; font-weight:600; color:rgba(0,0,0,0.7); white-space:nowrap; letter-spacing:0.3px;">o3</span></div>
+          <span style="position:absolute; left:82.4%; top:50%; transform:translate(5px,-50%); font-size:10px; font-weight:600; color:#D2E1DC; white-space:nowrap;">70%</span>
+        </div>
+        <div style="width:70px; flex-shrink:0; text-align:right; font-size:9px; color:#5A646E; padding-right:4px;">$239B</div>
+      </div>
+      <div style="display:flex; align-items:center; height:26px; ">
+        <div style="width:260px; flex-shrink:0; text-align:right; padding-right:8px; font-size:10px; color:#D2E1DC; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" title="Private Detectives and Investigators">Private Detectives and Investigators</div>
+        <div style="width:10px; height:10px; flex-shrink:0; border-radius:2px; background:#F472B6; margin-right:8px;" title="Retail"></div>
+        <div style="flex:1; position:relative; height:100%;">
+          <div style="position:absolute; left:11.8%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:23.5%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:35.3%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:47.1%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:58.8%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:70.6%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:82.4%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:94.1%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:0; top:2px; height:calc(100% - 4px); width:82.4%; background:#F44336; border-radius:0 3px 3px 0; opacity:0.92; transition:opacity 0.2s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.92'"><span style="position:absolute; right:6px; top:50%; transform:translateY(-50%); font-size:8px; font-weight:600; color:rgba(0,0,0,0.7); white-space:nowrap; letter-spacing:0.3px;">claude</span></div>
+          <span style="position:absolute; left:82.4%; top:50%; transform:translate(5px,-50%); font-size:10px; font-weight:600; color:#D2E1DC; white-space:nowrap;">70%</span>
+        </div>
+        <div style="width:70px; flex-shrink:0; text-align:right; font-size:9px; color:#5A646E; padding-right:4px;">$2.4B</div>
+      </div>
+      <div style="display:flex; align-items:center; height:26px; background:rgba(255,255,255,0.02);">
+        <div style="width:260px; flex-shrink:0; text-align:right; padding-right:8px; font-size:10px; color:#D2E1DC; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" title="Compliance Officers">Compliance Officers</div>
+        <div style="width:10px; height:10px; flex-shrink:0; border-radius:2px; background:#FF8C42; margin-right:8px;" title="Státní správa"></div>
+        <div style="flex:1; position:relative; height:100%;">
+          <div style="position:absolute; left:11.8%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:23.5%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:35.3%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:47.1%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:58.8%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:70.6%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:82.4%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:94.1%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:0; top:2px; height:calc(100% - 4px); width:81.2%; background:#9C27B0; border-radius:0 3px 3px 0; opacity:0.92; transition:opacity 0.2s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.92'"><span style="position:absolute; right:6px; top:50%; transform:translateY(-50%); font-size:8px; font-weight:600; color:rgba(0,0,0,0.7); white-space:nowrap; letter-spacing:0.3px;">gpt-5</span></div>
+          <span style="position:absolute; left:81.2%; top:50%; transform:translate(5px,-50%); font-size:10px; font-weight:600; color:#D2E1DC; white-space:nowrap;">69%</span>
+        </div>
+        <div style="width:70px; flex-shrink:0; text-align:right; font-size:9px; color:#5A646E; padding-right:4px;">$33.8B</div>
+      </div>
+      <div style="display:flex; align-items:center; height:26px; ">
+        <div style="width:260px; flex-shrink:0; text-align:right; padding-right:8px; font-size:10px; color:#D2E1DC; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" title="First-Line Sup. of Non-Retail Sales Workers">First-Line Sup. of Non-Retail Sales Workers</div>
+        <div style="width:10px; height:10px; flex-shrink:0; border-radius:2px; background:#A78BFA; margin-right:8px;" title="Wholesale"></div>
+        <div style="flex:1; position:relative; height:100%;">
+          <div style="position:absolute; left:11.8%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:23.5%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:35.3%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:47.1%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:58.8%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:70.6%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:82.4%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:94.1%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:0; top:2px; height:calc(100% - 4px); width:81.2%; background:#F44336; border-radius:0 3px 3px 0; opacity:0.92; transition:opacity 0.2s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.92'"><span style="position:absolute; right:6px; top:50%; transform:translateY(-50%); font-size:8px; font-weight:600; color:rgba(0,0,0,0.7); white-space:nowrap; letter-spacing:0.3px;">claude</span></div>
+          <span style="position:absolute; left:81.2%; top:50%; transform:translate(5px,-50%); font-size:10px; font-weight:600; color:#D2E1DC; white-space:nowrap;">69%</span>
+        </div>
+        <div style="width:70px; flex-shrink:0; text-align:right; font-size:9px; color:#5A646E; padding-right:4px;">$21.4B</div>
+      </div>
+      <div style="display:flex; align-items:center; height:26px; background:rgba(255,255,255,0.02);">
+        <div style="width:260px; flex-shrink:0; text-align:right; padding-right:8px; font-size:10px; color:#D2E1DC; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" title="Sales Reps, Wholesale (Except Tech/Sci)">Sales Reps, Wholesale (Except Tech/Sci)</div>
+        <div style="width:10px; height:10px; flex-shrink:0; border-radius:2px; background:#A78BFA; margin-right:8px;" title="Wholesale"></div>
+        <div style="flex:1; position:relative; height:100%;">
+          <div style="position:absolute; left:11.8%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:23.5%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:35.3%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:47.1%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:58.8%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:70.6%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:82.4%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:94.1%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:0; top:2px; height:calc(100% - 4px); width:80.0%; background:#9C27B0; border-radius:0 3px 3px 0; opacity:0.92; transition:opacity 0.2s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.92'"><span style="position:absolute; right:6px; top:50%; transform:translateY(-50%); font-size:8px; font-weight:600; color:rgba(0,0,0,0.7); white-space:nowrap; letter-spacing:0.3px;">gpt-5</span></div>
+          <span style="position:absolute; left:80.0%; top:50%; transform:translate(5px,-50%); font-size:10px; font-weight:600; color:#D2E1DC; white-space:nowrap;">68%</span>
+        </div>
+        <div style="width:70px; flex-shrink:0; text-align:right; font-size:9px; color:#5A646E; padding-right:4px;">$103B</div>
+      </div>
+      <div style="display:flex; align-items:center; height:26px; ">
+        <div style="width:260px; flex-shrink:0; text-align:right; padding-right:8px; font-size:10px; color:#D2E1DC; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" title="General and Operations Managers">General and Operations Managers</div>
+        <div style="width:10px; height:10px; flex-shrink:0; border-radius:2px; background:#F472B6; margin-right:8px;" title="Retail"></div>
+        <div style="flex:1; position:relative; height:100%;">
+          <div style="position:absolute; left:11.8%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:23.5%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:35.3%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:47.1%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:58.8%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:70.6%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:82.4%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:94.1%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:0; top:2px; height:calc(100% - 4px); width:78.8%; background:#F44336; border-radius:0 3px 3px 0; opacity:0.92; transition:opacity 0.2s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.92'"><span style="position:absolute; right:6px; top:50%; transform:translateY(-50%); font-size:8px; font-weight:600; color:rgba(0,0,0,0.7); white-space:nowrap; letter-spacing:0.3px;">claude</span></div>
+          <span style="position:absolute; left:78.8%; top:50%; transform:translate(5px,-50%); font-size:10px; font-weight:600; color:#D2E1DC; white-space:nowrap;">67%</span>
+        </div>
+        <div style="width:70px; flex-shrink:0; text-align:right; font-size:9px; color:#5A646E; padding-right:4px;">$477B</div>
+      </div>
+      <div style="display:flex; align-items:center; height:26px; background:rgba(255,255,255,0.02);">
+        <div style="width:260px; flex-shrink:0; text-align:right; padding-right:8px; font-size:10px; color:#D2E1DC; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" title="Medical and Health Services Managers">Medical and Health Services Managers</div>
+        <div style="width:10px; height:10px; flex-shrink:0; border-radius:2px; background:#50D2D2; margin-right:8px;" title="Healthcare"></div>
+        <div style="flex:1; position:relative; height:100%;">
+          <div style="position:absolute; left:11.8%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:23.5%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:35.3%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:47.1%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:58.8%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:70.6%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:82.4%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:94.1%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:0; top:2px; height:calc(100% - 4px); width:76.5%; background:#F44336; border-radius:0 3px 3px 0; opacity:0.92; transition:opacity 0.2s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.92'"><span style="position:absolute; right:6px; top:50%; transform:translateY(-50%); font-size:8px; font-weight:600; color:rgba(0,0,0,0.7); white-space:nowrap; letter-spacing:0.3px;">claude</span></div>
+          <span style="position:absolute; left:76.5%; top:50%; transform:translate(5px,-50%); font-size:10px; font-weight:600; color:#D2E1DC; white-space:nowrap;">65%</span>
+        </div>
+        <div style="width:70px; flex-shrink:0; text-align:right; font-size:9px; color:#5A646E; padding-right:4px;">$77.9B</div>
+      </div>
+      <div style="display:flex; align-items:center; height:26px; ">
+        <div style="width:260px; flex-shrink:0; text-align:right; padding-right:8px; font-size:10px; color:#D2E1DC; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" title="Personal Financial Advisors">Personal Financial Advisors</div>
+        <div style="width:10px; height:10px; flex-shrink:0; border-radius:2px; background:#EBA52D; margin-right:8px;" title="Finance"></div>
+        <div style="flex:1; position:relative; height:100%;">
+          <div style="position:absolute; left:11.8%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:23.5%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:35.3%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:47.1%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:58.8%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:70.6%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:82.4%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:94.1%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:0; top:2px; height:calc(100% - 4px); width:75.3%; background:#F44336; border-radius:0 3px 3px 0; opacity:0.92; transition:opacity 0.2s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.92'"><span style="position:absolute; right:6px; top:50%; transform:translateY(-50%); font-size:8px; font-weight:600; color:rgba(0,0,0,0.7); white-space:nowrap; letter-spacing:0.3px;">claude</span></div>
+          <span style="position:absolute; left:75.3%; top:50%; transform:translate(5px,-50%); font-size:10px; font-weight:600; color:#D2E1DC; white-space:nowrap;">64%</span>
+        </div>
+        <div style="width:70px; flex-shrink:0; text-align:right; font-size:9px; color:#5A646E; padding-right:4px;">$43.3B</div>
+      </div>
+      <div style="display:flex; align-items:center; height:26px; background:rgba(255,255,255,0.02);">
+        <div style="width:260px; flex-shrink:0; text-align:right; padding-right:8px; font-size:10px; color:#D2E1DC; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" title="Buyers and Purchasing Agents">Buyers and Purchasing Agents</div>
+        <div style="width:10px; height:10px; flex-shrink:0; border-radius:2px; background:#9B7DFF; margin-right:8px;" title="Výroba"></div>
+        <div style="flex:1; position:relative; height:100%;">
+          <div style="position:absolute; left:11.8%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:23.5%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:35.3%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:47.1%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:58.8%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:70.6%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:82.4%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:94.1%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:0; top:2px; height:calc(100% - 4px); width:75.3%; background:#F44336; border-radius:0 3px 3px 0; opacity:0.92; transition:opacity 0.2s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.92'"><span style="position:absolute; right:6px; top:50%; transform:translateY(-50%); font-size:8px; font-weight:600; color:rgba(0,0,0,0.7); white-space:nowrap; letter-spacing:0.3px;">claude</span></div>
+          <span style="position:absolute; left:75.3%; top:50%; transform:translate(5px,-50%); font-size:10px; font-weight:600; color:#D2E1DC; white-space:nowrap;">64%</span>
+        </div>
+        <div style="width:70px; flex-shrink:0; text-align:right; font-size:9px; color:#5A646E; padding-right:4px;">$39.8B</div>
+      </div>
+      <div style="display:flex; align-items:center; height:26px; ">
+        <div style="width:260px; flex-shrink:0; text-align:right; padding-right:8px; font-size:10px; color:#D2E1DC; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" title="Administrative Services Managers">Administrative Services Managers</div>
+        <div style="width:10px; height:10px; flex-shrink:0; border-radius:2px; background:#FF8C42; margin-right:8px;" title="Státní správa"></div>
+        <div style="flex:1; position:relative; height:100%;">
+          <div style="position:absolute; left:11.8%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:23.5%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:35.3%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:47.1%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:58.8%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:70.6%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:82.4%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:94.1%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:0; top:2px; height:calc(100% - 4px); width:72.9%; background:#F44336; border-radius:0 3px 3px 0; opacity:0.92; transition:opacity 0.2s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.92'"><span style="position:absolute; right:6px; top:50%; transform:translateY(-50%); font-size:8px; font-weight:600; color:rgba(0,0,0,0.7); white-space:nowrap; letter-spacing:0.3px;">claude</span></div>
+          <span style="position:absolute; left:72.9%; top:50%; transform:translate(5px,-50%); font-size:10px; font-weight:600; color:#D2E1DC; white-space:nowrap;">62%</span>
+        </div>
+        <div style="width:70px; flex-shrink:0; text-align:right; font-size:9px; color:#5A646E; padding-right:4px;">$32.0B</div>
+      </div>
+      <div style="display:flex; align-items:center; height:26px; background:rgba(255,255,255,0.02);">
+        <div style="width:260px; flex-shrink:0; text-align:right; padding-right:8px; font-size:10px; color:#D2E1DC; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" title="Customer Service Representatives">Customer Service Representatives</div>
+        <div style="width:10px; height:10px; flex-shrink:0; border-radius:2px; background:#EBA52D; margin-right:8px;" title="Finance"></div>
+        <div style="flex:1; position:relative; height:100%;">
+          <div style="position:absolute; left:11.8%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:23.5%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:35.3%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:47.1%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:58.8%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:70.6%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:82.4%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:94.1%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:0; top:2px; height:calc(100% - 4px); width:69.4%; background:#9C27B0; border-radius:0 3px 3px 0; opacity:0.92; transition:opacity 0.2s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.92'"><span style="position:absolute; right:6px; top:50%; transform:translateY(-50%); font-size:8px; font-weight:600; color:rgba(0,0,0,0.7); white-space:nowrap; letter-spacing:0.3px;">gpt-5</span></div>
+          <span style="position:absolute; left:69.4%; top:50%; transform:translate(5px,-50%); font-size:10px; font-weight:600; color:#D2E1DC; white-space:nowrap;">59%</span>
+        </div>
+        <div style="width:70px; flex-shrink:0; text-align:right; font-size:9px; color:#5A646E; padding-right:4px;">$124B</div>
+      </div>
+      <div style="display:flex; align-items:center; height:26px; ">
+        <div style="width:260px; flex-shrink:0; text-align:right; padding-right:8px; font-size:10px; color:#D2E1DC; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" title="First-Line Sup. of Retail Sales Workers">First-Line Sup. of Retail Sales Workers</div>
+        <div style="width:10px; height:10px; flex-shrink:0; border-radius:2px; background:#F472B6; margin-right:8px;" title="Retail"></div>
+        <div style="flex:1; position:relative; height:100%;">
+          <div style="position:absolute; left:11.8%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:23.5%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:35.3%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:47.1%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:58.8%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:70.6%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:82.4%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:94.1%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:0; top:2px; height:calc(100% - 4px); width:69.4%; background:#F44336; border-radius:0 3px 3px 0; opacity:0.92; transition:opacity 0.2s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.92'"><span style="position:absolute; right:6px; top:50%; transform:translateY(-50%); font-size:8px; font-weight:600; color:rgba(0,0,0,0.7); white-space:nowrap; letter-spacing:0.3px;">claude</span></div>
+          <span style="position:absolute; left:69.4%; top:50%; transform:translate(5px,-50%); font-size:10px; font-weight:600; color:#D2E1DC; white-space:nowrap;">59%</span>
+        </div>
+        <div style="width:70px; flex-shrink:0; text-align:right; font-size:9px; color:#5A646E; padding-right:4px;">$58.3B</div>
+      </div>
+      <div style="display:flex; align-items:center; height:26px; background:rgba(255,255,255,0.02);">
+        <div style="width:260px; flex-shrink:0; text-align:right; padding-right:8px; font-size:10px; color:#D2E1DC; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" title="First-Line Sup. of Production Workers">First-Line Sup. of Production Workers</div>
+        <div style="width:10px; height:10px; flex-shrink:0; border-radius:2px; background:#9B7DFF; margin-right:8px;" title="Výroba"></div>
+        <div style="flex:1; position:relative; height:100%;">
+          <div style="position:absolute; left:11.8%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:23.5%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:35.3%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:47.1%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:58.8%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:70.6%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:82.4%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:94.1%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:0; top:2px; height:calc(100% - 4px); width:68.2%; background:#F44336; border-radius:0 3px 3px 0; opacity:0.92; transition:opacity 0.2s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.92'"><span style="position:absolute; right:6px; top:50%; transform:translateY(-50%); font-size:8px; font-weight:600; color:rgba(0,0,0,0.7); white-space:nowrap; letter-spacing:0.3px;">claude</span></div>
+          <span style="position:absolute; left:68.2%; top:50%; transform:translate(5px,-50%); font-size:10px; font-weight:600; color:#D2E1DC; white-space:nowrap;">58%</span>
+        </div>
+        <div style="width:70px; flex-shrink:0; text-align:right; font-size:9px; color:#5A646E; padding-right:4px;">$51.1B</div>
+      </div>
+      <div style="display:flex; align-items:center; height:26px; ">
+        <div style="width:260px; flex-shrink:0; text-align:right; padding-right:8px; font-size:10px; color:#D2E1DC; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" title="Nurse Practitioners">Nurse Practitioners</div>
+        <div style="width:10px; height:10px; flex-shrink:0; border-radius:2px; background:#50D2D2; margin-right:8px;" title="Healthcare"></div>
+        <div style="flex:1; position:relative; height:100%;">
+          <div style="position:absolute; left:11.8%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:23.5%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:35.3%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:47.1%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:58.8%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:70.6%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:82.4%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:94.1%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:0; top:2px; height:calc(100% - 4px); width:65.9%; background:#9C27B0; border-radius:0 3px 3px 0; opacity:0.92; transition:opacity 0.2s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.92'"><span style="position:absolute; right:6px; top:50%; transform:translateY(-50%); font-size:8px; font-weight:600; color:rgba(0,0,0,0.7); white-space:nowrap; letter-spacing:0.3px;">gpt-5</span></div>
+          <span style="position:absolute; left:65.9%; top:50%; transform:translate(5px,-50%); font-size:10px; font-weight:600; color:#D2E1DC; white-space:nowrap;">56%</span>
+        </div>
+        <div style="width:70px; flex-shrink:0; text-align:right; font-size:9px; color:#5A646E; padding-right:4px;">$40.6B</div>
+      </div>
+      <div style="display:flex; align-items:center; height:26px; background:rgba(255,255,255,0.02);">
+        <div style="width:260px; flex-shrink:0; text-align:right; padding-right:8px; font-size:10px; color:#D2E1DC; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" title="Nemovitosti Brokers">Nemovitosti Brokers</div>
+        <div style="width:10px; height:10px; flex-shrink:0; border-radius:2px; background:#4ADE80; margin-right:8px;" title="Nemovitosti"></div>
+        <div style="flex:1; position:relative; height:100%;">
+          <div style="position:absolute; left:11.8%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:23.5%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:35.3%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:47.1%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:58.8%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:70.6%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:82.4%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:94.1%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:0; top:2px; height:calc(100% - 4px); width:63.5%; background:#9C27B0; border-radius:0 3px 3px 0; opacity:0.92; transition:opacity 0.2s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.92'"><span style="position:absolute; right:6px; top:50%; transform:translateY(-50%); font-size:8px; font-weight:600; color:rgba(0,0,0,0.7); white-space:nowrap; letter-spacing:0.3px;">gpt-5</span></div>
+          <span style="position:absolute; left:63.5%; top:50%; transform:translate(5px,-50%); font-size:10px; font-weight:600; color:#D2E1DC; white-space:nowrap;">54%</span>
+        </div>
+        <div style="width:70px; flex-shrink:0; text-align:right; font-size:9px; color:#5A646E; padding-right:4px;">$4.5B</div>
+      </div>
+      <div style="display:flex; align-items:center; height:26px; ">
+        <div style="width:260px; flex-shrink:0; text-align:right; padding-right:8px; font-size:10px; color:#D2E1DC; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" title="News Analysts, Reporters, and Journalists">News Analysts, Reporters, and Journalists</div>
+        <div style="width:10px; height:10px; flex-shrink:0; border-radius:2px; background:#38BDF8; margin-right:8px;" title="Informační technologie"></div>
+        <div style="flex:1; position:relative; height:100%;">
+          <div style="position:absolute; left:11.8%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:23.5%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:35.3%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:47.1%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:58.8%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:70.6%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:82.4%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:94.1%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:0; top:2px; height:calc(100% - 4px); width:62.4%; background:#E91E63; border-radius:0 3px 3px 0; opacity:0.92; transition:opacity 0.2s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.92'"><span style="position:absolute; right:6px; top:50%; transform:translateY(-50%); font-size:8px; font-weight:600; color:rgba(0,0,0,0.7); white-space:nowrap; letter-spacing:0.3px;">o3</span></div>
+          <span style="position:absolute; left:62.4%; top:50%; transform:translate(5px,-50%); font-size:10px; font-weight:600; color:#D2E1DC; white-space:nowrap;">53%</span>
+        </div>
+        <div style="width:70px; flex-shrink:0; text-align:right; font-size:9px; color:#5A646E; padding-right:4px;">$4.4B</div>
+      </div>
+      <div style="display:flex; align-items:center; height:26px; background:rgba(255,255,255,0.02);">
+        <div style="width:260px; flex-shrink:0; text-align:right; padding-right:8px; font-size:10px; color:#D2E1DC; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" title="Computer and Info Systems Managers">Computer and Info Systems Managers</div>
+        <div style="width:10px; height:10px; flex-shrink:0; border-radius:2px; background:#FF6B6B; margin-right:8px;" title="Prof. Services"></div>
+        <div style="flex:1; position:relative; height:100%;">
+          <div style="position:absolute; left:11.8%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:23.5%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:35.3%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:47.1%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:58.8%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:70.6%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:82.4%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:94.1%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:0; top:2px; height:calc(100% - 4px); width:61.2%; background:#9C27B0; border-radius:0 3px 3px 0; opacity:0.92; transition:opacity 0.2s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.92'"><span style="position:absolute; right:6px; top:50%; transform:translateY(-50%); font-size:8px; font-weight:600; color:rgba(0,0,0,0.7); white-space:nowrap; letter-spacing:0.3px;">gpt-5</span></div>
+          <span style="position:absolute; left:61.2%; top:50%; transform:translate(5px,-50%); font-size:10px; font-weight:600; color:#D2E1DC; white-space:nowrap;">52%</span>
+        </div>
+        <div style="width:70px; flex-shrink:0; text-align:right; font-size:9px; color:#5A646E; padding-right:4px;">$121B</div>
+      </div>
+      <div style="display:flex; align-items:center; height:26px; ">
+        <div style="width:260px; flex-shrink:0; text-align:right; padding-right:8px; font-size:10px; color:#D2E1DC; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" title="First-Line Sup. of Police and Detectives">First-Line Sup. of Police and Detectives</div>
+        <div style="width:10px; height:10px; flex-shrink:0; border-radius:2px; background:#FF8C42; margin-right:8px;" title="Státní správa"></div>
+        <div style="flex:1; position:relative; height:100%;">
+          <div style="position:absolute; left:11.8%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:23.5%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:35.3%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:47.1%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:58.8%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:70.6%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:82.4%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:94.1%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:0; top:2px; height:calc(100% - 4px); width:57.6%; background:#F44336; border-radius:0 3px 3px 0; opacity:0.92; transition:opacity 0.2s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.92'"><span style="position:absolute; right:6px; top:50%; transform:translateY(-50%); font-size:8px; font-weight:600; color:rgba(0,0,0,0.7); white-space:nowrap; letter-spacing:0.3px;">claude</span></div>
+          <span style="position:absolute; left:57.6%; top:50%; transform:translate(5px,-50%); font-size:10px; font-weight:600; color:#D2E1DC; white-space:nowrap;">49%</span>
+        </div>
+        <div style="width:70px; flex-shrink:0; text-align:right; font-size:9px; color:#5A646E; padding-right:4px;">$17.0B</div>
+      </div>
+      <div style="display:flex; align-items:center; height:26px; background:rgba(255,255,255,0.02);">
+        <div style="width:260px; flex-shrink:0; text-align:right; padding-right:8px; font-size:10px; color:#D2E1DC; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" title="Sales Reps, Wholesale (Tech/Scientific)">Sales Reps, Wholesale (Tech/Scientific)</div>
+        <div style="width:10px; height:10px; flex-shrink:0; border-radius:2px; background:#A78BFA; margin-right:8px;" title="Wholesale"></div>
+        <div style="flex:1; position:relative; height:100%;">
+          <div style="position:absolute; left:11.8%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:23.5%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:35.3%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:47.1%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:58.8%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:70.6%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:82.4%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:94.1%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:0; top:2px; height:calc(100% - 4px); width:55.3%; background:#F44336; border-radius:0 3px 3px 0; opacity:0.92; transition:opacity 0.2s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.92'"><span style="position:absolute; right:6px; top:50%; transform:translateY(-50%); font-size:8px; font-weight:600; color:rgba(0,0,0,0.7); white-space:nowrap; letter-spacing:0.3px;">claude</span></div>
+          <span style="position:absolute; left:55.3%; top:50%; transform:translate(5px,-50%); font-size:10px; font-weight:600; color:#D2E1DC; white-space:nowrap;">47%</span>
+        </div>
+        <div style="width:70px; flex-shrink:0; text-align:right; font-size:9px; color:#5A646E; padding-right:4px;">$33.7B</div>
+      </div>
+      <div style="display:flex; align-items:center; height:26px; ">
+        <div style="width:260px; flex-shrink:0; text-align:right; padding-right:8px; font-size:10px; color:#D2E1DC; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" title="Lawyers">Právníci</div>
+        <div style="width:10px; height:10px; flex-shrink:0; border-radius:2px; background:#FF6B6B; margin-right:8px;" title="Prof. Services"></div>
+        <div style="flex:1; position:relative; height:100%;">
+          <div style="position:absolute; left:11.8%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:23.5%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:35.3%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:47.1%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:58.8%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:70.6%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:82.4%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:94.1%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:0; top:2px; height:calc(100% - 4px); width:54.1%; background:#9C27B0; border-radius:0 3px 3px 0; opacity:0.92; transition:opacity 0.2s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.92'"><span style="position:absolute; right:6px; top:50%; transform:translateY(-50%); font-size:8px; font-weight:600; color:rgba(0,0,0,0.7); white-space:nowrap; letter-spacing:0.3px;">gpt-5</span></div>
+          <span style="position:absolute; left:54.1%; top:50%; transform:translate(5px,-50%); font-size:10px; font-weight:600; color:#D2E1DC; white-space:nowrap;">46%</span>
+        </div>
+        <div style="width:70px; flex-shrink:0; text-align:right; font-size:9px; color:#5A646E; padding-right:4px;">$137B</div>
+      </div>
+      <div style="display:flex; align-items:center; height:26px; background:rgba(255,255,255,0.02);">
+        <div style="width:260px; flex-shrink:0; text-align:right; padding-right:8px; font-size:10px; color:#D2E1DC; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" title="Medical Secretaries and Admin Assistants">Medical Secretaries and Admin Assistants</div>
+        <div style="width:10px; height:10px; flex-shrink:0; border-radius:2px; background:#50D2D2; margin-right:8px;" title="Healthcare"></div>
+        <div style="flex:1; position:relative; height:100%;">
+          <div style="position:absolute; left:11.8%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:23.5%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:35.3%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:47.1%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:58.8%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:70.6%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:82.4%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:94.1%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:0; top:2px; height:calc(100% - 4px); width:51.8%; background:#9C27B0; border-radius:0 3px 3px 0; opacity:0.92; transition:opacity 0.2s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.92'"><span style="position:absolute; right:6px; top:50%; transform:translateY(-50%); font-size:8px; font-weight:600; color:rgba(0,0,0,0.7); white-space:nowrap; letter-spacing:0.3px;">gpt-5</span></div>
+          <span style="position:absolute; left:51.8%; top:50%; transform:translate(5px,-50%); font-size:10px; font-weight:600; color:#D2E1DC; white-space:nowrap;">44%</span>
+        </div>
+        <div style="width:70px; flex-shrink:0; text-align:right; font-size:9px; color:#5A646E; padding-right:4px;">$37.9B</div>
+      </div>
+      <div style="display:flex; align-items:center; height:26px; ">
+        <div style="width:260px; flex-shrink:0; text-align:right; padding-right:8px; font-size:10px; color:#D2E1DC; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" title="Project Management Specialists">Project Management Specialists</div>
+        <div style="width:10px; height:10px; flex-shrink:0; border-radius:2px; background:#FF6B6B; margin-right:8px;" title="Prof. Services"></div>
+        <div style="flex:1; position:relative; height:100%;">
+          <div style="position:absolute; left:11.8%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:23.5%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:35.3%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:47.1%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:58.8%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:70.6%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:82.4%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:94.1%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:0; top:2px; height:calc(100% - 4px); width:49.4%; background:#F44336; border-radius:0 3px 3px 0; opacity:0.92; transition:opacity 0.2s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.92'"><span style="position:absolute; right:6px; top:50%; transform:translateY(-50%); font-size:8px; font-weight:600; color:rgba(0,0,0,0.7); white-space:nowrap; letter-spacing:0.3px;">claude</span></div>
+          <span style="position:absolute; left:49.4%; top:50%; transform:translate(5px,-50%); font-size:10px; font-weight:600; color:#D2E1DC; white-space:nowrap;">42%</span>
+        </div>
+        <div style="width:70px; flex-shrink:0; text-align:right; font-size:9px; color:#5A646E; padding-right:4px;">$109B</div>
+      </div>
+      <div style="display:flex; align-items:center; height:26px; background:rgba(255,255,255,0.02);">
+        <div style="width:260px; flex-shrink:0; text-align:right; padding-right:8px; font-size:10px; color:#D2E1DC; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" title="Securities/Commodities/Financial Svc Agents">Securities/Commodities/Financial Svc Agents</div>
+        <div style="width:10px; height:10px; flex-shrink:0; border-radius:2px; background:#EBA52D; margin-right:8px;" title="Finance"></div>
+        <div style="flex:1; position:relative; height:100%;">
+          <div style="position:absolute; left:11.8%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:23.5%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:35.3%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:47.1%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:58.8%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:70.6%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:82.4%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:94.1%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:0; top:2px; height:calc(100% - 4px); width:49.4%; background:#F44336; border-radius:0 3px 3px 0; opacity:0.92; transition:opacity 0.2s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.92'"><span style="position:absolute; right:6px; top:50%; transform:translateY(-50%); font-size:8px; font-weight:600; color:rgba(0,0,0,0.7); white-space:nowrap; letter-spacing:0.3px;">claude</span></div>
+          <span style="position:absolute; left:49.4%; top:50%; transform:translate(5px,-50%); font-size:10px; font-weight:600; color:#D2E1DC; white-space:nowrap;">42%</span>
+        </div>
+        <div style="width:70px; flex-shrink:0; text-align:right; font-size:9px; color:#5A646E; padding-right:4px;">$52.1B</div>
+      </div>
+      <div style="display:flex; align-items:center; height:26px; ">
+        <div style="width:260px; flex-shrink:0; text-align:right; padding-right:8px; font-size:10px; color:#D2E1DC; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" title="Child, Family, and School Social Workers">Child, Family, and School Social Workers</div>
+        <div style="width:10px; height:10px; flex-shrink:0; border-radius:2px; background:#FF8C42; margin-right:8px;" title="Státní správa"></div>
+        <div style="flex:1; position:relative; height:100%;">
+          <div style="position:absolute; left:11.8%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:23.5%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:35.3%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:47.1%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:58.8%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:70.6%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:82.4%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:94.1%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:0; top:2px; height:calc(100% - 4px); width:49.4%; background:#F44336; border-radius:0 3px 3px 0; opacity:0.92; transition:opacity 0.2s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.92'"><span style="position:absolute; right:6px; top:50%; transform:translateY(-50%); font-size:8px; font-weight:600; color:rgba(0,0,0,0.7); white-space:nowrap; letter-spacing:0.3px;">claude</span></div>
+          <span style="position:absolute; left:49.4%; top:50%; transform:translate(5px,-50%); font-size:10px; font-weight:600; color:#D2E1DC; white-space:nowrap;">42%</span>
+        </div>
+        <div style="width:70px; flex-shrink:0; text-align:right; font-size:9px; color:#5A646E; padding-right:4px;">$24.1B</div>
+      </div>
+      <div style="display:flex; align-items:center; height:26px; background:rgba(255,255,255,0.02);">
+        <div style="width:260px; flex-shrink:0; text-align:right; padding-right:8px; font-size:10px; color:#D2E1DC; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" title="First-Line Sup. of Office/Admin Support">First-Line Sup. of Office/Admin Support</div>
+        <div style="width:10px; height:10px; flex-shrink:0; border-radius:2px; background:#50D2D2; margin-right:8px;" title="Healthcare"></div>
+        <div style="flex:1; position:relative; height:100%;">
+          <div style="position:absolute; left:11.8%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:23.5%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:35.3%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:47.1%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:58.8%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:70.6%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:82.4%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:94.1%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:0; top:2px; height:calc(100% - 4px); width:48.2%; background:#F44336; border-radius:0 3px 3px 0; opacity:0.92; transition:opacity 0.2s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.92'"><span style="position:absolute; right:6px; top:50%; transform:translateY(-50%); font-size:8px; font-weight:600; color:rgba(0,0,0,0.7); white-space:nowrap; letter-spacing:0.3px;">claude</span></div>
+          <span style="position:absolute; left:48.2%; top:50%; transform:translate(5px,-50%); font-size:10px; font-weight:600; color:#D2E1DC; white-space:nowrap;">41%</span>
+        </div>
+        <div style="width:70px; flex-shrink:0; text-align:right; font-size:9px; color:#5A646E; padding-right:4px;">$107B</div>
+      </div>
+      <div style="display:flex; align-items:center; height:26px; ">
+        <div style="width:260px; flex-shrink:0; text-align:right; padding-right:8px; font-size:10px; color:#D2E1DC; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" title="Financial and Investment Analysts">Financial and Investment Analysts</div>
+        <div style="width:10px; height:10px; flex-shrink:0; border-radius:2px; background:#EBA52D; margin-right:8px;" title="Finance"></div>
+        <div style="flex:1; position:relative; height:100%;">
+          <div style="position:absolute; left:11.8%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:23.5%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:35.3%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:47.1%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:58.8%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:70.6%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:82.4%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:94.1%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:0; top:2px; height:calc(100% - 4px); width:48.2%; background:#F44336; border-radius:0 3px 3px 0; opacity:0.92; transition:opacity 0.2s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.92'"><span style="position:absolute; right:6px; top:50%; transform:translateY(-50%); font-size:8px; font-weight:600; color:rgba(0,0,0,0.7); white-space:nowrap; letter-spacing:0.3px;">claude</span></div>
+          <span style="position:absolute; left:48.2%; top:50%; transform:translate(5px,-50%); font-size:10px; font-weight:600; color:#D2E1DC; white-space:nowrap;">41%</span>
+        </div>
+        <div style="width:70px; flex-shrink:0; text-align:right; font-size:9px; color:#5A646E; padding-right:4px;">$39.7B</div>
+      </div>
+      <div style="display:flex; align-items:center; height:26px; background:rgba(255,255,255,0.02);">
+        <div style="width:260px; flex-shrink:0; text-align:right; padding-right:8px; font-size:10px; color:#D2E1DC; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" title="Recreation Workers">Recreation Workers</div>
+        <div style="width:10px; height:10px; flex-shrink:0; border-radius:2px; background:#FF8C42; margin-right:8px;" title="Státní správa"></div>
+        <div style="flex:1; position:relative; height:100%;">
+          <div style="position:absolute; left:11.8%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:23.5%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:35.3%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:47.1%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:58.8%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:70.6%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:82.4%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:94.1%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:0; top:2px; height:calc(100% - 4px); width:47.1%; background:#9C27B0; border-radius:0 3px 3px 0; opacity:0.92; transition:opacity 0.2s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.92'"><span style="position:absolute; right:6px; top:50%; transform:translateY(-50%); font-size:8px; font-weight:600; color:rgba(0,0,0,0.7); white-space:nowrap; letter-spacing:0.3px;">gpt-5</span></div>
+          <span style="position:absolute; left:47.1%; top:50%; transform:translate(5px,-50%); font-size:10px; font-weight:600; color:#D2E1DC; white-space:nowrap;">40%</span>
+        </div>
+        <div style="width:70px; flex-shrink:0; text-align:right; font-size:9px; color:#5A646E; padding-right:4px;">$11.5B</div>
+      </div>
+      <div style="display:flex; align-items:center; height:26px; ">
+        <div style="width:260px; flex-shrink:0; text-align:right; padding-right:8px; font-size:10px; color:#D2E1DC; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" title="Registered Nurses">Registered Nurses</div>
+        <div style="width:10px; height:10px; flex-shrink:0; border-radius:2px; background:#50D2D2; margin-right:8px;" title="Healthcare"></div>
+        <div style="flex:1; position:relative; height:100%;">
+          <div style="position:absolute; left:11.8%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:23.5%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:35.3%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:47.1%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:58.8%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:70.6%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:82.4%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:94.1%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:0; top:2px; height:calc(100% - 4px); width:43.5%; background:#F44336; border-radius:0 3px 3px 0; opacity:0.92; transition:opacity 0.2s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.92'"><span style="position:absolute; right:6px; top:50%; transform:translateY(-50%); font-size:8px; font-weight:600; color:rgba(0,0,0,0.7); white-space:nowrap; letter-spacing:0.3px;">claude</span></div>
+          <span style="position:absolute; left:43.5%; top:50%; transform:translate(5px,-50%); font-size:10px; font-weight:600; color:#D2E1DC; white-space:nowrap;">37%</span>
+        </div>
+        <div style="width:70px; flex-shrink:0; text-align:right; font-size:9px; color:#5A646E; padding-right:4px;">$323B</div>
+      </div>
+      <div style="display:flex; align-items:center; height:26px; background:rgba(255,255,255,0.02);">
+        <div style="width:260px; flex-shrink:0; text-align:right; padding-right:8px; font-size:10px; color:#D2E1DC; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" title="Nemovitosti Sales Agents">Nemovitosti Sales Agents</div>
+        <div style="width:10px; height:10px; flex-shrink:0; border-radius:2px; background:#4ADE80; margin-right:8px;" title="Nemovitosti"></div>
+        <div style="flex:1; position:relative; height:100%;">
+          <div style="position:absolute; left:11.8%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:23.5%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:35.3%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:47.1%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:58.8%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:70.6%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:82.4%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:94.1%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:0; top:2px; height:calc(100% - 4px); width:42.4%; background:#F44336; border-radius:0 3px 3px 0; opacity:0.92; transition:opacity 0.2s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.92'"><span style="position:absolute; right:6px; top:50%; transform:translateY(-50%); font-size:8px; font-weight:600; color:rgba(0,0,0,0.7); white-space:nowrap; letter-spacing:0.3px;">claude</span></div>
+          <span style="position:absolute; left:42.4%; top:50%; transform:translate(5px,-50%); font-size:10px; font-weight:600; color:#D2E1DC; white-space:nowrap;">36%</span>
+        </div>
+        <div style="width:70px; flex-shrink:0; text-align:right; font-size:9px; color:#5A646E; padding-right:4px;">$13.5B</div>
+      </div>
+      <div style="display:flex; align-items:center; height:26px; ">
+        <div style="width:260px; flex-shrink:0; text-align:right; padding-right:8px; font-size:10px; color:#D2E1DC; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" title="Property, RE, and Community Assn Managers">Property, RE, and Community Assn Managers</div>
+        <div style="width:10px; height:10px; flex-shrink:0; border-radius:2px; background:#4ADE80; margin-right:8px;" title="Nemovitosti"></div>
+        <div style="flex:1; position:relative; height:100%;">
+          <div style="position:absolute; left:11.8%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:23.5%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:35.3%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:47.1%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:58.8%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:70.6%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:82.4%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:94.1%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:0; top:2px; height:calc(100% - 4px); width:40.0%; background:#F44336; border-radius:0 3px 3px 0; opacity:0.92; transition:opacity 0.2s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.92'"><span style="position:absolute; right:6px; top:50%; transform:translateY(-50%); font-size:8px; font-weight:600; color:rgba(0,0,0,0.7); white-space:nowrap; letter-spacing:0.3px;">claude</span></div>
+          <span style="position:absolute; left:40.0%; top:50%; transform:translate(5px,-50%); font-size:10px; font-weight:600; color:#D2E1DC; white-space:nowrap;">34%</span>
+        </div>
+        <div style="width:70px; flex-shrink:0; text-align:right; font-size:9px; color:#5A646E; padding-right:4px;">$24.5B</div>
+      </div>
+      <div style="display:flex; align-items:center; height:26px; background:rgba(255,255,255,0.02);">
+        <div style="width:260px; flex-shrink:0; text-align:right; padding-right:8px; font-size:10px; color:#D2E1DC; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" title="Financial Managers">Financial Managers</div>
+        <div style="width:10px; height:10px; flex-shrink:0; border-radius:2px; background:#EBA52D; margin-right:8px;" title="Finance"></div>
+        <div style="flex:1; position:relative; height:100%;">
+          <div style="position:absolute; left:11.8%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:23.5%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:35.3%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:47.1%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:58.8%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:70.6%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:82.4%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:94.1%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:0; top:2px; height:calc(100% - 4px); width:37.6%; background:#F44336; border-radius:0 3px 3px 0; opacity:0.92; transition:opacity 0.2s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.92'"><span style="position:absolute; right:6px; top:50%; transform:translateY(-50%); font-size:8px; font-weight:600; color:rgba(0,0,0,0.7); white-space:nowrap; letter-spacing:0.3px;">claude</span></div>
+          <span style="position:absolute; left:37.6%; top:50%; transform:translate(5px,-50%); font-size:10px; font-weight:600; color:#D2E1DC; white-space:nowrap;">32%</span>
+        </div>
+        <div style="width:70px; flex-shrink:0; text-align:right; font-size:9px; color:#5A646E; padding-right:4px;">$148B</div>
+      </div>
+      <div style="display:flex; align-items:center; height:26px; ">
+        <div style="width:260px; flex-shrink:0; text-align:right; padding-right:8px; font-size:10px; color:#D2E1DC; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" title="Producers and Directors">Producers and Directors</div>
+        <div style="width:10px; height:10px; flex-shrink:0; border-radius:2px; background:#38BDF8; margin-right:8px;" title="Informační technologie"></div>
+        <div style="flex:1; position:relative; height:100%;">
+          <div style="position:absolute; left:11.8%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:23.5%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:35.3%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:47.1%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:58.8%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:70.6%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:82.4%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:94.1%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:0; top:2px; height:calc(100% - 4px); width:36.5%; background:#F44336; border-radius:0 3px 3px 0; opacity:0.92; transition:opacity 0.2s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.92'"><span style="position:absolute; right:6px; top:50%; transform:translateY(-50%); font-size:8px; font-weight:600; color:rgba(0,0,0,0.7); white-space:nowrap; letter-spacing:0.3px;">claude</span></div>
+          <span style="position:absolute; left:36.5%; top:50%; transform:translate(5px,-50%); font-size:10px; font-weight:600; color:#D2E1DC; white-space:nowrap;">31%</span>
+        </div>
+        <div style="width:70px; flex-shrink:0; text-align:right; font-size:9px; color:#5A646E; padding-right:4px;">$16.6B</div>
+      </div>
+      <div style="display:flex; align-items:center; height:26px; background:rgba(255,255,255,0.02);">
+        <div style="width:260px; flex-shrink:0; text-align:right; padding-right:8px; font-size:10px; color:#D2E1DC; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" title="Audio and Video Technicians">Audio and Video Technicians</div>
+        <div style="width:10px; height:10px; flex-shrink:0; border-radius:2px; background:#38BDF8; margin-right:8px;" title="Informační technologie"></div>
+        <div style="flex:1; position:relative; height:100%;">
+          <div style="position:absolute; left:11.8%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:23.5%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:35.3%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:47.1%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:58.8%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:70.6%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:82.4%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:94.1%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:0; top:2px; height:calc(100% - 4px); width:35.3%; background:#9C27B0; border-radius:0 3px 3px 0; opacity:0.92; transition:opacity 0.2s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.92'"><span style="position:absolute; right:6px; top:50%; transform:translateY(-50%); font-size:8px; font-weight:600; color:rgba(0,0,0,0.7); white-space:nowrap; letter-spacing:0.3px;">gpt-5</span></div>
+          <span style="position:absolute; left:35.3%; top:50%; transform:translate(5px,-50%); font-size:10px; font-weight:600; color:#D2E1DC; white-space:nowrap;">30%</span>
+        </div>
+        <div style="width:70px; flex-shrink:0; text-align:right; font-size:9px; color:#5A646E; padding-right:4px;">$4.3B</div>
+      </div>
+      <div style="display:flex; align-items:center; height:26px; ">
+        <div style="width:260px; flex-shrink:0; text-align:right; padding-right:8px; font-size:10px; color:#D2E1DC; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" title="Concierges">Concierges</div>
+        <div style="width:10px; height:10px; flex-shrink:0; border-radius:2px; background:#4ADE80; margin-right:8px;" title="Nemovitosti"></div>
+        <div style="flex:1; position:relative; height:100%;">
+          <div style="position:absolute; left:11.8%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:23.5%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:35.3%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:47.1%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:58.8%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:70.6%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:82.4%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:94.1%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:0; top:2px; height:calc(100% - 4px); width:34.1%; background:#F44336; border-radius:0 3px 3px 0; opacity:0.92; transition:opacity 0.2s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.92'"><span style="position:absolute; right:6px; top:50%; transform:translateY(-50%); font-size:8px; font-weight:600; color:rgba(0,0,0,0.7); white-space:nowrap; letter-spacing:0.3px;">claude</span></div>
+          <span style="position:absolute; left:34.1%; top:50%; transform:translate(5px,-50%); font-size:10px; font-weight:600; color:#D2E1DC; white-space:nowrap;">29%</span>
+        </div>
+        <div style="width:70px; flex-shrink:0; text-align:right; font-size:9px; color:#5A646E; padding-right:4px;">$1.8B</div>
+      </div>
+      <div style="display:flex; align-items:center; height:26px; background:rgba(255,255,255,0.02);">
+        <div style="width:260px; flex-shrink:0; text-align:right; padding-right:8px; font-size:10px; color:#D2E1DC; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" title="Order Clerks">Order Clerks</div>
+        <div style="width:10px; height:10px; flex-shrink:0; border-radius:2px; background:#A78BFA; margin-right:8px;" title="Wholesale"></div>
+        <div style="flex:1; position:relative; height:100%;">
+          <div style="position:absolute; left:11.8%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:23.5%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:35.3%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:47.1%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:58.8%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:70.6%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:82.4%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:94.1%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:0; top:2px; height:calc(100% - 4px); width:32.9%; background:#F44336; border-radius:0 3px 3px 0; opacity:0.92; transition:opacity 0.2s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.92'"><span style="position:absolute; right:6px; top:50%; transform:translateY(-50%); font-size:8px; font-weight:600; color:rgba(0,0,0,0.7); white-space:nowrap; letter-spacing:0.3px;">claude</span></div>
+          <span style="position:absolute; left:32.9%; top:50%; transform:translate(5px,-50%); font-size:10px; font-weight:600; color:#D2E1DC; white-space:nowrap;">28%</span>
+        </div>
+        <div style="width:70px; flex-shrink:0; text-align:right; font-size:9px; color:#5A646E; padding-right:4px;">$3.9B</div>
+      </div>
+      <div style="display:flex; align-items:center; height:26px; ">
+        <div style="width:260px; flex-shrink:0; text-align:right; padding-right:8px; font-size:10px; color:#D2E1DC; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" title="Pharmacists">Lékárníci</div>
+        <div style="width:10px; height:10px; flex-shrink:0; border-radius:2px; background:#F472B6; margin-right:8px;" title="Retail"></div>
+        <div style="flex:1; position:relative; height:100%;">
+          <div style="position:absolute; left:11.8%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:23.5%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:35.3%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:47.1%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:58.8%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:70.6%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:82.4%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:94.1%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:0; top:2px; height:calc(100% - 4px); width:30.6%; background:#F44336; border-radius:0 3px 3px 0; opacity:0.92; transition:opacity 0.2s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.92'"><span style="position:absolute; right:6px; top:50%; transform:translateY(-50%); font-size:8px; font-weight:600; color:rgba(0,0,0,0.7); white-space:nowrap; letter-spacing:0.3px;">claude</span></div>
+          <span style="position:absolute; left:30.6%; top:50%; transform:translate(5px,-50%); font-size:10px; font-weight:600; color:#D2E1DC; white-space:nowrap;">26%</span>
+        </div>
+        <div style="width:70px; flex-shrink:0; text-align:right; font-size:9px; color:#5A646E; padding-right:4px;">$45.1B</div>
+      </div>
+      <div style="display:flex; align-items:center; height:26px; background:rgba(255,255,255,0.02);">
+        <div style="width:260px; flex-shrink:0; text-align:right; padding-right:8px; font-size:10px; color:#D2E1DC; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" title="Mechanical Engineers">Mechanical Engineers</div>
+        <div style="width:10px; height:10px; flex-shrink:0; border-radius:2px; background:#9B7DFF; margin-right:8px;" title="Výroba"></div>
+        <div style="flex:1; position:relative; height:100%;">
+          <div style="position:absolute; left:11.8%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:23.5%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:35.3%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:47.1%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:58.8%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:70.6%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:82.4%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:94.1%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:0; top:2px; height:calc(100% - 4px); width:29.4%; background:#9C27B0; border-radius:0 3px 3px 0; opacity:0.92; transition:opacity 0.2s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.92'"><span style="position:absolute; right:6px; top:50%; transform:translateY(-50%); font-size:8px; font-weight:600; color:rgba(0,0,0,0.7); white-space:nowrap; letter-spacing:0.3px;">gpt-5</span></div>
+          <span style="position:absolute; left:29.4%; top:50%; transform:translate(5px,-50%); font-size:10px; font-weight:600; color:#D2E1DC; white-space:nowrap;">25%</span>
+        </div>
+        <div style="width:70px; flex-shrink:0; text-align:right; font-size:9px; color:#5A646E; padding-right:4px;">$31.6B</div>
+      </div>
+      <div style="display:flex; align-items:center; height:26px; ">
+        <div style="width:260px; flex-shrink:0; text-align:right; padding-right:8px; font-size:10px; color:#D2E1DC; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" title="Accountants and Auditors">Accountants and Auditors</div>
+        <div style="width:10px; height:10px; flex-shrink:0; border-radius:2px; background:#FF6B6B; margin-right:8px;" title="Prof. Services"></div>
+        <div style="flex:1; position:relative; height:100%;">
+          <div style="position:absolute; left:11.8%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:23.5%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:35.3%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:47.1%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:58.8%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:70.6%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:82.4%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:94.1%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:0; top:2px; height:calc(100% - 4px); width:28.2%; background:#F44336; border-radius:0 3px 3px 0; opacity:0.92; transition:opacity 0.2s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.92'"><span style="position:absolute; right:6px; top:50%; transform:translateY(-50%); font-size:8px; font-weight:600; color:rgba(0,0,0,0.7); white-space:nowrap; letter-spacing:0.3px;">claude</span></div>
+          <span style="position:absolute; left:28.2%; top:50%; transform:translate(5px,-50%); font-size:10px; font-weight:600; color:#D2E1DC; white-space:nowrap;">24%</span>
+        </div>
+        <div style="width:70px; flex-shrink:0; text-align:right; font-size:9px; color:#5A646E; padding-right:4px;">$135B</div>
+      </div>
+      <div style="display:flex; align-items:center; height:26px; background:rgba(255,255,255,0.02);">
+        <div style="width:260px; flex-shrink:0; text-align:right; padding-right:8px; font-size:10px; color:#D2E1DC; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" title="Industrial Engineers">Industrial Engineers</div>
+        <div style="width:10px; height:10px; flex-shrink:0; border-radius:2px; background:#9B7DFF; margin-right:8px;" title="Výroba"></div>
+        <div style="flex:1; position:relative; height:100%;">
+          <div style="position:absolute; left:11.8%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:23.5%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:35.3%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:47.1%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:58.8%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:70.6%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:82.4%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:94.1%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:0; top:2px; height:calc(100% - 4px); width:20.0%; background:#F44336; border-radius:0 3px 3px 0; opacity:0.92; transition:opacity 0.2s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.92'"><span style="position:absolute; right:6px; top:50%; transform:translateY(-50%); font-size:8px; font-weight:600; color:rgba(0,0,0,0.7); white-space:nowrap; letter-spacing:0.3px;">claude</span></div>
+          <span style="position:absolute; left:20.0%; top:50%; transform:translate(5px,-50%); font-size:10px; font-weight:600; color:#D2E1DC; white-space:nowrap;">17%</span>
+        </div>
+        <div style="width:70px; flex-shrink:0; text-align:right; font-size:9px; color:#5A646E; padding-right:4px;">$37.8B</div>
+      </div>
+      <div style="display:flex; align-items:center; height:26px; ">
+        <div style="width:260px; flex-shrink:0; text-align:right; padding-right:8px; font-size:10px; color:#D2E1DC; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" title="Film and Video Editors">Film and Video Editors</div>
+        <div style="width:10px; height:10px; flex-shrink:0; border-radius:2px; background:#38BDF8; margin-right:8px;" title="Informační technologie"></div>
+        <div style="flex:1; position:relative; height:100%;">
+          <div style="position:absolute; left:11.8%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:23.5%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:35.3%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:47.1%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:58.8%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:70.6%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:82.4%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:94.1%; top:0; height:100%; width:1px; background:#1A1A1A;"></div>
+          <div style="position:absolute; left:0; top:2px; height:calc(100% - 4px); width:20.0%; background:#FFC107; border-radius:0 3px 3px 0; opacity:0.92; transition:opacity 0.2s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.92'"><span style="position:absolute; right:6px; top:50%; transform:translateY(-50%); font-size:8px; font-weight:600; color:rgba(0,0,0,0.7); white-space:nowrap; letter-spacing:0.3px;">grok</span></div>
+          <span style="position:absolute; left:20.0%; top:50%; transform:translate(5px,-50%); font-size:10px; font-weight:600; color:#D2E1DC; white-space:nowrap;">17%</span>
+        </div>
+        <div style="width:70px; flex-shrink:0; text-align:right; font-size:9px; color:#5A646E; padding-right:4px;">$2.4B</div>
+      </div>
+
+    </details>
+  </div>
+  </div>
+  </div>
+</div>
+
+<div class="article">
+
+  <h2>Modely organizace práce jsou mrtvé — hledá se organizace budoucnosti</h2>
+
+  <p>40 let se organizace řídily McKinsey 7S frameworkem. Tři „tvrdé" prvky — <strong>Strategy, Structure, Systems</strong> — se dají zdokumentovat a řídit přímo. Čtyři „měkké" — <strong>Style, Staff, Skills, Shared Values</strong> — jsou kulturní a implicitní.</p>
+
+  <p>Proč existoval střední management? Vrcholný manažer fyzicky nedokázal absorbovat dostatek informací k rozhodování na všech úrovních. Potřeboval prostředníky — lidi, kteří rozuměli kontextu dole a uměli ho přetlumočit nahoru. Střední management byl živý middleware mezi strategií a exekucí. A middle managers přežívali na informační disparitě — na tom, že věděli něco, co v organizaci nikdo jiný neznal. Byli cenní díky neprůhlednosti systému.</p>
+
+  <p>AI toto omezení odstraňuje. Model, který zpracuje miliony datových bodů za sekundu, nepotřebuje prostředníka. Tvrdé prvky 7S — strategii, strukturu, systémy — AI zvládne řídit efektivněji než člověk. Měkké prvky — kulturu, hodnoty, motivaci — musí řídit přímo vedení. Bez prostředníků.</p>
+
+  <p>McKinsey 7S implicitně předpokládal, že informační kapacita vedení je omezená a vyžaduje kaskádování skrz vrstvy. Tento předpoklad padl. Organizační teorie, která 40 let ospravedlňovala střední management, je obsoletní.</p>
+
+  <h2>Firma jako explicitní informační systém</h2>
+
+  <p>Dnes většina firem funguje implicitně. Procesy existují v hlavách lidí. Rozhodnutí se dělají na chodbě. Oficiální org chart je fikce.</p>
+
+  <p>AI firmu takhle řídit nejde. AI potřebuje explicitní vstupy, výstupy, pravidla, kontroly. Když je proces v něčí hlavě, AI ho nemůže převzít. Když je rozhodovací logika „záleží na kontextu" bez specifikace toho kontextu, agent selže.</p>
+
+  <p>Firma v AI éře je kolekce šesti elementů:</p>
+
+  <dl class="entity-list">
+    <dt>Role</dt><dd>Lidé a AI agenti se sdíleným rozhraním: definované vstupy, výstupy, odpovědnosti</dd>
+    <dt>Dovednosti</dt><dd>Atomické schopnosti (psaní, analýza, kódování, prodej) přiřaditelné lidem i agentům</dd>
+    <dt>Úkoly</dt><dd>Jednotky práce s měřitelným výstupem a completion criteria</dd>
+    <dt>Workflow</dt><dd>Sekvence úkolů s definovaným triggerem, průběhem a ukončením</dd>
+    <dt>Kontroly</dt><dd>Schvalovací body, kvalitativní gates, compliance checky</dd>
+    <dt>Assets</dt><dd>Informační zdroje (data, dokumentace) a výrobní zdroje (infrastruktura, nástroje)</dd>
+  </dl>
+
+  <p>Každý úkol má vstup, výstup a metriku. Každý workflow má audit trail. Každá role má jasně vymezený scope. Toto není teorie — Block, Klarna i Shopify to implementují právě teď.</p>
+
+  <p>Přechod na AI-first organizaci není primárně technologický projekt. Je to projekt organizačního designu. Firmy, které nedokáží své procesy formalizovat, nedokáží je ani automatizovat.</p>
+
+  <h3>Druhá zásadní věc — hodnota firmy</h3>
+
+  <p>Vaše firma bude tak hodnotná, jako kvalita definice a navazujících výstupů tohoto „programu". Pokud si kupujete „miliardovou" firmu o jednom zaměstnanci — co si vlastně kupujete? Kupujete si kód a infrastrukturní setup, který vedl k revenue a marži.</p>
+
+  <h2>Budovat hodnotu a neztratit sebe</h2>
+
+  <p>Popsat explicitní informační systém zní jako novum, ale není — je to vlastně vývoj softwaru. Uvidíme spoustu paralel z této oblasti v našem životě.</p>
+
+  <p>První rozhodnutí při budování takové firmy leží na infrastruktuře. Aktuálně vidím cca čtyři přístupy, jakým firmy přistupují k budování AI ve svých společnostech:</p>
+
+  <!-- APPROACH 0 -->
+  <div class="approach">
+    <div class="approach-header"><span class="approach-num approach-num-0">0</span> Cursor, Claude Code, Lovable</div>
+    <p>Tuto kategorii ani nezmiňuji — tohle nejsou automatizace, ale asistenti pro vývoj pomocí AI. Dokud je v tom člověk, je to stejná inovace jako tahat vagóny pomocí koní po železnici — trochu to pomůže, ale stále musíte uklízet lejna.</p>
+  </div>
+
+  <!-- APPROACH 1 -->
+  <div class="approach">
+    <div class="approach-header"><span class="approach-num approach-num-1">1</span> „Prosím 10 deka AI od našeho vendora"</div>
+    <p>Klasický kopilot přístup — kupuju si AI chatbota od dodavatele ústředny nebo CRM pro řešení konkrétního problému (level 1 support).</p>
+    <p class="plus-minus"><span class="plus">+</span> Rychlé na implementaci. Lze využít expertízy dodavatele. Nativní integrace na data zdrojového systému.</p>
+    <p class="plus-minus"><span class="minus">−</span> Investujete do budování know-how dodavatele — inovace které uděláte, data která zpracujete, to všechno povede k tomu, že dodavatel má lepší systém, ne vy.</p>
+  </div>
+
+  <!-- APPROACH 2 -->
+  <div class="approach">
+    <div class="approach-header"><span class="approach-num approach-num-2">2</span> Point-to-point workflows</div>
+    <p>Potřebujete automatizovat tvorbu reklamy, tak si uděláte workflow v n8n. Pak třeba ústřednu. Pak třeba poznámky z porady. A tak lepíte jeden flow za druhým, až… zjistíte, že nevíte, která verze platí, nevíte jestli ten model co jste použili před rokem ještě funguje, nevíte jestli chatbot přistupuje k aktuálním datům, nevíte kdo může prompty editovat (nejspíš jenom vy) atd.</p>
+    <p class="plus-minus"><span class="plus">+</span> Nejnižší náklady na setup. Way to go pro malý business.</p>
+    <p class="plus-minus"><span class="minus">−</span> Dlouhodobě neudržitelné — rychlost na začátku vede akorát k tomu, že vyrábíte technický dluh. Zamknuti v různých nástrojích s pochybnou interoperabilitou. Nemožné škálovat.</p>
+  </div>
+
+  <!-- APPROACH 3 -->
+  <div class="approach">
+    <div class="approach-header"><span class="approach-num approach-num-3">3</span> AI / Data platforma</div>
+    <p>Když už jsme se dostali k tomu, že umíme popsat explicitně úkoly, které vykonávají lidé v organizaci, je potřeba najít místo, kde se tyto procesy vykonávají. U nás v Revolt BI ctíme zásadu, že je potřeba <strong>oddělit definiční formáty od infrastruktury</strong> — zatímco infrastruktura může patřit vendorovi (cloud), definiční formáty — tedy co vaše firma dělá a jak — by měly patřit vám.</p>
+    <p>Zároveň nám dává smysl, aby tyto věci žily na stejném místě, kde existují vaše data. A to z důvodu, že můžete využít stejná pravidla pro governance dat, které máte už nejspíš nasazené, i k tomu, abyste pracovali v rámci vaší enterprise s daty.</p>
+  </div>
+
+  <div class="callout callout-yellow">
+    <div class="cl">Princip</div>
+    <p>Infrastruktura může patřit vendorovi. <strong>Definice toho, co vaše firma dělá a jak — musí patřit vám.</strong> V momentě, kdy vaše procesy, prompty, workflow definice a rozhodovací logika žijí u třetí strany, ztratili jste kontrolu nad tím, co je vaše firma.</p>
+  </div>
+
+  <p>Platforma vám dává tři věci, které žádný z předchozích přístupů nedokáže: <strong>governance</strong> — kdo smí co měnit, verzování, audit trail. <strong>Interoperabilitu</strong> — agenti sdílejí kontext, data, pravidla. A <strong>škálovatelnost</strong> — přidání dalšího workflow neznamená další point-to-point integraci, ale deploy do existujícího prostředí s existujícími guardrails.</p>
+
+  <p>Je to dražší na start. Vyžaduje to architektonické rozhodnutí na začátku. Ale je to jediný přístup, který vám umožní budovat firmu, jejíž hodnota roste s každým automatizovaným procesem — protože ta hodnota je vaše, ne vendorova.</p>
+
+  <!-- ═══ CLOSING ═══ -->
+  <div class="closing">
+    <h2>Kdo nezačne, skončí.</h2>
+
+    <p>Shrnu to:</p>
+
+    <p>Jack Dorsey má 6 000 lidí a cílí na 2–3 vrstvy. Klarna nahradila 700 zákaznických agentů jedním AI systémem. OpenAI oznámila, že jejich nejnovější model byl vyvinut převážně umělou inteligencí. AI modely dosahují úrovně, kde překonávají 97,7 % lidí v exekučních úlohách.</p>
+
+    <p>Tři tisíce let stará organizační logika — škáluj přes vrstvy prostředníků — padá, protože informační omezení, na kterém stála, už neexistuje. McKinsey 7S je mrtvý. Middle management jako přenašeč informací nemá budoucnost.</p>
+
+    <p>České firmy, které si hrají s kopiloty a čekají, co bude — budou obědvat s těmi, kdo už staví platformu. Jen nebudou u stolu. Budou na jídelním lístku.</p>
+
+    <p><strong>Vaše firma buď bude explicitní informační systém — nebo nebude vůbec.</strong></p>
+  </div>
+
+  <div class="article-footer">
+    <p><strong>Giuliano Giannetti</strong> je CEO <a href="https://revoltbi.com">Revolt BI</a>, české datové a analytické konzultace. GDPval analýza je dostupná na vyžádání.</p>
+    <p style="margin-top:8px;">Zdroje: <a href="https://fortune.com/2026/04/02/jack-dorsey-roelof-botha-ai-middle-management/">Fortune — Dorsey & Botha: From Hierarchy to Intelligence</a> · BLS OES 2024 · GDPval Expert Preferences 2026</p>
+  </div>
+
+</div>
+
+
+<script>
+(function () {
+  'use strict';
+
+  var portal = null;   // the single floating tooltip element appended to body
+  var hideTimer = null;
+
+  function getOrCreatePortal() {
+    if (!portal) {
+      portal = document.createElement('div');
+      portal.className = 'pm-tooltip-portal';
+      document.body.appendChild(portal);
+    }
+    return portal;
+  }
+
+  function positionPortal(bubbleRect, tipW) {
+    var MARGIN = 12;   // gap between caret tip and bubble edge
+    var PADDING = 10;  // minimum distance from viewport edges
+
+    // Ideal: centered above the bubble
+    var left = bubbleRect.left + bubbleRect.width / 2 - tipW / 2;
+
+    // Clamp horizontally within viewport
+    left = Math.max(PADDING, Math.min(left, window.innerWidth - tipW - PADDING));
+
+    // Try above first — we need to estimate height before rendering
+    // Use a safe upper bound of 320px for height estimation
+    var estHeight = 320;
+    var topAbove = bubbleRect.top - estHeight - MARGIN;
+    var topBelow = bubbleRect.bottom + MARGIN;
+
+    var top, below;
+    if (topAbove >= PADDING) {
+      top = topAbove;
+      below = false;
+    } else {
+      top = topBelow;
+      below = true;
+    }
+
+    // Caret left position relative to the tooltip box
+    var caretAbsLeft = bubbleRect.left + bubbleRect.width / 2;
+    var caretRelLeft = caretAbsLeft - left;
+    // Clamp caret so it stays inside the rounded corners (16px inset)
+    caretRelLeft = Math.max(16, Math.min(caretRelLeft, tipW - 16));
+
+    portal.style.left = left + 'px';
+    portal.style.top = top + 'px';
+    portal.style.setProperty('--caret-left', caretRelLeft + 'px');
+
+    // Flip caret when shown below
+    if (below) {
+      portal.style.transform = 'none';
+      // Override pseudo-element to point up — use a data attr for CSS
+      portal.dataset.caretBelow = 'true';
+    } else {
+      delete portal.dataset.caretBelow;
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('.priority-matrix .bubble').forEach(function (bubble) {
+
+      bubble.addEventListener('mouseenter', function () {
+        var src = this.querySelector('.tooltip');
+        if (!src) return;
+
+        clearTimeout(hideTimer);
+
+        var tip = getOrCreatePortal();
+
+        // Clone the inner content so we can restyle with portal classes
+        tip.innerHTML = src.innerHTML;
+
+        // Show (but invisible first so we can measure)
+        tip.style.display = 'block';
+        tip.classList.remove('pm-tooltip-visible');
+
+        var tipW = 500;
+        var bubbleRect = bubble.getBoundingClientRect();
+        positionPortal(bubbleRect, tipW);
+
+        // After position is set, measure actual height and re-check vertical fit
+        requestAnimationFrame(function () {
+          var actualH = tip.offsetHeight;
+          var topAbove = bubbleRect.top - actualH - 12;
+          if (topAbove >= 10) {
+            tip.style.top = topAbove + 'px';
+            delete tip.dataset.caretBelow;
+          } else {
+            tip.style.top = (bubbleRect.bottom + 12) + 'px';
+            tip.dataset.caretBelow = 'true';
+          }
+
+          // Clamp bottom within viewport
+          var newTop = parseFloat(tip.style.top);
+          if (newTop + actualH > window.innerHeight - 10) {
+            tip.style.top = (window.innerHeight - actualH - 10) + 'px';
+          }
+
+          tip.classList.add('pm-tooltip-visible');
+        });
+      });
+
+      bubble.addEventListener('mouseleave', function () {
+        if (!portal) return;
+        portal.classList.remove('pm-tooltip-visible');
+        hideTimer = setTimeout(function () {
+          if (portal) {
+            portal.style.display = 'none';
+            portal.innerHTML = '';
+          }
+        }, 200);
+      });
+    });
+  });
+}());
+</script>
+
+<style>
+/* Caret direction correction when tooltip is below the bubble */
+.pm-tooltip-portal[data-caret-below]::after {
+  top: auto;
+  bottom: 100%;
+  border-top-color: transparent;
+  border-bottom-color: #2a2a2a;
+  margin-top: 0;
+}
+.pm-tooltip-portal[data-caret-below]::before {
+  top: auto;
+  bottom: 100%;
+  border-top-color: transparent;
+  border-bottom-color: #111;
+  margin-top: 0;
+  margin-bottom: -1px;
+}
+</style>
+</body>
+</html>
